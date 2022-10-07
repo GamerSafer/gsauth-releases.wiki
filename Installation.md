@@ -55,13 +55,14 @@ Copy and paste the API Key and Guild ID you received in the email that we sent t
 
 *An example of the config.yml file where you'll add your MySQL database information*
 
-Locate and open the **config.yml** file in the GSAuth folder on your server. Near the bottom of this file, you will see the following lines:
+Locate and open the **config.yml** file in the GSAuth folder on your server. Search for the following lines:
 
-- **connection-string: jdbc:mysql://localhost:3306/databasename**
+- **address: localhost:3306**
+- **database: database_name**
 - **user: mysqluser**
 - **password: mysqlpass**
 
-For "connection-string:", change "localhost" to the IP address where your MySQL database is located. You can replace "3306" with the port that you are using for the database. Finally, "databasename" should be replaced with the name of an **existing** database that you previously created where you want to store your GamerSafer data.
+For "address:", change "localhost" to the IP address where your MySQL database is located. You can replace "3306" with the port that you are using for the database. The next line, "database", should be replaced with the name of an **existing** database that you previously created where you want to store your GamerSafer data.
 
 The other two lines, "user:" and "password:" are where you will type your MySQL database username and password so that the plugin can connect.
 
@@ -97,8 +98,7 @@ Once again, in the same **config.yml** file as the previous step, look for the "
 [Setting Up LuckPerms Groups](https://www.notion.so/Setting-Up-LuckPerms-Groups-2c30c55e59e740aca6e774f0a98b3934)
 
 > 📢 **"gamersafer-required" group *replaces*** all other permissions and groups that a player is in. When they authenticate, all other perms and groups they had before are restored.
-
-> **"permissions-override" group is *added*** to all other permissions and groups that a player is in. When they authenticate, the "permissions-override" group is removed.
+> 📢 **"permissions-override" group is *added*** to all other permissions and groups that a player is in. When they authenticate, the "permissions-override" group is removed.
 
 **What does "gamersafer-required" mean?**
 
@@ -115,8 +115,7 @@ The "not-authenticated:" section is used very differently from "gamersafer-requi
 > ⚠️ **This section needs a bit more explanation than we are able to give on this page. See our other page, "Setting Up LuckPerms Groups" for all of the steps and differences between the different groups.**
 
 > 📢 **"gamersafer-required" group *replaces*** all other permissions and groups that a player is in. When they authenticate, all other perms and groups they had before are restored.
-
-> **"permissions-override" group is *added*** to all other permissions and groups that a player is in. When they authenticate, the "permissions-override" group is removed.
+> 📢 **"permissions-override" group is *added*** to all other permissions and groups that a player is in. When they authenticate, the "permissions-override" group is removed.
 
 ### 7. Restart Server and Use the GamerSafer App
 
@@ -171,13 +170,14 @@ Copy and paste the API Key and Guild ID that we provided to you in your **[[Serv
 
 *An example of the config.yml file where you'll add your MySQL database information*
 
-Locate and open the **config.yml** file in the GSAuth folder on your proxy. Near the bottom of this file, you will see the following lines:
+Locate and open the **config.yml** file in the GSAuth folder on your server. Search for the following lines:
 
-- **connection-string: jdbc:mysql://localhost:3306/databasename**
+- **address: localhost:3306**
+- **database: database_name**
 - **user: mysqluser**
 - **password: mysqlpass**
 
-For "connection-string:", change "localhost" to the IP address where your MySQL database is located. You can replace "3306" with the port that you are using for the database. Finally, "databasename" should be replaced with the name of an **existing** database that you previously created where you want to store your GamerSafer data.
+For "address:", change "localhost" to the IP address where your MySQL database is located. You can replace "3306" with the port that you are using for the database. The next line, "database", should be replaced with the name of an **existing** database that you previously created where you want to store your GamerSafer data.
 
 The other two lines, "user:" and "password:" are where you will type your MySQL database username and password so that the plugin can connect.
 
@@ -210,11 +210,10 @@ The second line, "url:", is where you want the plugin to generate a webserver fo
 
 Once again, in the same **config.yml** file as the previous step, look for the "gamersafer-required:" and "not-authenticated:" lines. These are both used in unique ways for various Minecraft use-cases. We explain the difference between gamersafer-required and notauth in the LuckPerms page.
 
-[[Setting Up LuckPerms Groups](https://www.notion.so/Setting-Up-LuckPerms-Groups-2c30c55e59e740aca6e774f0a98b3934)](https://www.notion.so/Setting-Up-LuckPerms-Groups-2c30c55e59e740aca6e774f0a98b3934)
+[Setting Up LuckPerms Groups](https://www.notion.so/Setting-Up-LuckPerms-Groups-2c30c55e59e740aca6e774f0a98b3934)
 
 > 📢 **"gamersafer-required" group *replaces*** all other permissions and groups that a player is in. When they authenticate, all other perms and groups they had before are restored.
-
-> **"permissions-override" group is *added*** to all other permissions and groups that a player is in. When they authenticate, the "not-authenticated" group is removed.
+> 📢 **"permissions-override" group is *added*** to all other permissions and groups that a player is in. When they authenticate, the "permissions-override" group is removed.
 
 **What does "gamersafer-required" mean?**
 
@@ -231,8 +230,7 @@ The "not-authenticated:" section is used very differently from "gamersafer-requi
 > ⚠️ **This section needs a bit more explanation than we are able to give on this page. See our other page, "Setting Up LuckPerms Groups" for all of the steps and differences between the different groups.**
 
 > 📢 **"gamersafer-required" group *replaces*** all other permissions and groups that a player is in. When they authenticate, all other perms and groups they had before are restored.
-
-> **"permissions-override" group is *added*** to all other permissions and groups that a player is in. When they authenticate, the "not-authenticated" group is removed.
+> 📢 **"permissions-override" group is *added*** to all other permissions and groups that a player is in. When they authenticate, the "permissions-override" group is removed.
 
 ### 8. Restart Network and Use the GamerSafer App
 
