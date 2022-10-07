@@ -13,7 +13,6 @@
 **Soft Dependencies (Optional):**
 
 - ProtocolLib - Used for generating holograms in the onboarding world (you can alternatively use your own hologram method or disable the onboarding feature)
-- LiteBans - If you already use LiteBans our punishment commands will work with it. LiteBans is not required to use our built-in punishment commands.
 - PlaceholderAPI - Messages and holograms support using Placeholders from other plugins
 
 **MiniMessage Support**
@@ -28,7 +27,7 @@ The GSAuth and GSBans plugins support MiniMessage formatting for chat messages, 
 
 ![Screen-Shot-2021-09-01-at-2 45 37-AM-2106x816x0x0x2106x816x1637208012](https://user-images.githubusercontent.com/73274299/194615088-c1d764c0-6992-4847-9bf5-96095032172a.png)
 
-After receiving your API Key and Guild ID from us within 24 hours of signup, you can download the GSAuth plugin from yourour **[Releases page](https://github.com/GamerSafer/gsauth-releases/releases)** and install it just as you would any other Spigot or Paper plugin. Start the server once to generate the required files that will be found in the GSAuth folder in your plugins directory.
+After receiving your API Key and Guild ID from us within 24 hours of signup, you can download the GSAuth plugin from our **[Releases page](https://github.com/GamerSafer/gsauth-releases/releases)** and install it just as you would any other Spigot or Paper plugin. Start the server once to generate the required files that will be found in the GSAuth folder in your plugins directory.
 
 You can also install the LuckPerms plugin at this time if you have not already done so. **[Click here for a tutorial.](https://luckperms.net/wiki/Installation)**
 
@@ -137,9 +136,9 @@ When they scan that QR code to accept the invite, their GamerSafer profile will 
 
 ![Screen-Shot-2021-09-01-at-2 45 37-AM-2106x816x0x0x2106x816x1637208012](https://user-images.githubusercontent.com/73274299/194616530-a12e90f7-d997-45ec-9d6d-871e48f60600.png)
 
-After receiving your API Key and Guild ID from us within 24 hours of signup, you can download the GSAuth plugin from your **[[Server Panel here](https://minecraft.gamersafer.com/panel/?action=downloads)](https://minecraft.gamersafer.com/panel/?action=downloads)**, and install it just as you would any other Velocity or Waterfall plugin. Start the proxy once to generate the required files that will be found in the GSAuth folder in your plugins directory.
+After receiving your API Key and Guild ID from us within 24 hours of signup, you can download the GSAuth plugin from our **[Releases page](https://github.com/GamerSafer/gsauth-releases/releases)**, and install it just as you would any other Velocity or Waterfall plugin. Start the proxy once to generate the required files that will be found in the GSAuth folder in your plugins directory.
 
-You can also install the LuckPerms plugin at this time if you have not already done so. **[[Click here for a tutorial.](https://luckperms.net/wiki/Installation)](https://luckperms.net/wiki/Installation)**
+You can also install the LuckPerms plugin at this time if you have not already done so. **[Click here for a tutorial.](https://luckperms.net/wiki/Installation)**
 
 > ℹ️ **Note:** You may see several errors or notices in your proxy's console when you first install the plugin, but this tutorial will clear those up. With the files now generated in your plugins directory, you can stop the proxy again and move to the next steps.
 
@@ -160,7 +159,7 @@ Locate and open the **keyinput.txt** file in the GSAuth folder on your proxy. Yo
 - **api-key=YOUR_API_KEY_HERE**
 - **guild-id=YOUR_GUILD_ID_HERE**
 
-Copy and paste the API Key and Guild ID that we provided to you in your **[[Server Panel here](https://minecraft.gamersafer.com/panel/?action=keys)](https://minecraft.gamersafer.com/panel/?action=keys)** as shown in the screenshot above. Replace "YOUR_API_KEY_HERE" and "YOUR_GUILD_ID_HERE" with the appropriate keys. Then save and close the file.
+Copy and paste the API Key and Guild ID you received in the email that we sent to you after you signed up for the service, as shown in the screenshot above. Replace "YOUR_API_KEY_HERE" and "YOUR_GUILD_ID_HERE" with the appropriate keys. Then save and close the file.
 
 > ℹ️ **Note:** After you restart the proxy, this file will be reset as if you hadn't added your key and ID yet. That's normal. The key and ID have been encoded and stored elsewhere as an extra layer of protection. If you are ever in need of resetting your API Key, please **[contact us](https://gamersafer.com/contact)** and we'll be happy to send you a new one.
 
