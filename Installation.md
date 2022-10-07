@@ -131,7 +131,7 @@ When they scan that QR code to accept the invite, their GamerSafer profile will 
 
 > 📢 **IMPORTANT:** Installing GamerSafer on a Velocity, Bungee, or Waterfall proxy network is very similar to installing on a single server, with a few exceptions. By following the tutorial on this page, when a player authenticates while on a network, they do not need to reauthenticate each time they move from one server to another on that same network.
 
-[[Installation - Single Server](https://www.notion.so/Installation-Single-Server-9f38bd9fa5824c008cd9cdda50ee001a)](https://www.notion.so/Installation-Single-Server-9f38bd9fa5824c008cd9cdda50ee001a)
+[Installation - Single Server](https://github.com/GamerSafer/gsauth-releases/wiki/Installation#installation---single-standalone-server)
 
 ### 1. Install GSAuth and LuckPerms Plugins ON THE PROXY
 
