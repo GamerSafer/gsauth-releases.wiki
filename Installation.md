@@ -3,33 +3,34 @@
 ## Requirements:
 
 - Java 16 or newer
-- MySQL or MariaDB
-- An open port for communicating with our API
 - Paper or Spigot 1.16.4 or newer
 - LuckPerms
-- GamerSafer app for [[iOS](https://apps.apple.com/us/app/gamersafer-your-gaming-id/id1534189320)](https://apps.apple.com/us/app/gamersafer-your-gaming-id/id1534189320) or [[Android](https://play.google.com/store/apps/details?id=com.gamersafer_app_9342&hl=en_CA&gl=US)](https://play.google.com/store/apps/details?id=com.gamersafer_app_9342&hl=en_CA&gl=US)
+- MySQL or MariaDB
+- GamerSafer app for [iOS](https://apps.apple.com/us/app/gamersafer-your-gaming-id/id1534189320) or [Android](https://play.google.com/store/apps/details?id=com.gamersafer_app_9342&hl=en_CA&gl=US)
+- GSAuth API Key
+- An open port for communicating with our API
 
 **Soft Dependencies (Optional):**
 
-- ProtocolLib - Used for generating holograms in the onboarding world (you can alternatively use your own hologram method)
+- ProtocolLib - Used for generating holograms in the onboarding world (you can alternatively use your own hologram method or disable the onboarding feature)
 - LiteBans - If you already use LiteBans our punishment commands will work with it. LiteBans is not required to use our built-in punishment commands.
 - PlaceholderAPI - Messages and holograms support using Placeholders from other plugins
 
 **MiniMessage Support**
 
-The GSAuth and GSBans plugins both support MiniMessage formatting for messages to players, holograms, and punishment messages. Learn more about how to use this at [https://docs.adventure.kyori.net/minimessage#the-components](https://docs.adventure.kyori.net/minimessage#the-components)
+The GSAuth and GSBans plugins support MiniMessage formatting for chat messages, holograms, and punishments. Learn more about how to use this at [the MiniMessage docs](https://docs.adventure.kyori.net/minimessage#the-components).
 
 # Installation - Single Standalone Server
 
-> 🔑 **API Keys:** Within 24 hours after you sign up for the [[GamerSafer for Minecraft service](https://minecraft.gamersafer.com/sign-up-for-gamersafer/)](https://minecraft.gamersafer.com/sign-up-for-gamersafer/), you will receive an email telling you how to get your new API Key and Guild ID which you'll need in order to activate the plugin. If you have not received your Key within 24 hours, please [[contact us](https://gamersafer.com/contact)](https://gamersafer.com/contact).
+> 🔑 **API Keys:** Within 24 hours after you sign up for the [GSAuth for Minecraft service](https://minecraft.gamersafer.com/pricing/), you will receive an email with your new API Key and Guild ID which you'll need in order to activate the plugin. If you have not received your Key within 24 hours, please [contact us](https://gamersafer.com/contact).
 
 ### 1. Install the GSAuth and LuckPerms Plugins
 
 ![Screen-Shot-2021-09-01-at-2 45 37-AM-2106x816x0x0x2106x816x1637208012](https://user-images.githubusercontent.com/73274299/194615088-c1d764c0-6992-4847-9bf5-96095032172a.png)
 
-After receiving your API Key and Guild ID from us within 24 hours of signup, you can download the GSAuth plugin from your **[[Server Panel here](https://minecraft.gamersafer.com/panel/?action=downloads)](https://minecraft.gamersafer.com/panel/?action=downloads)**, and install it just as you would any other Spigot or Paper plugin. Start the server once to generate the required files that will be found in the GSAuth folder in your plugins directory.
+After receiving your API Key and Guild ID from us within 24 hours of signup, you can download the GSAuth plugin from yourour **[Releases page](https://github.com/GamerSafer/gsauth-releases/releases)** and install it just as you would any other Spigot or Paper plugin. Start the server once to generate the required files that will be found in the GSAuth folder in your plugins directory.
 
-You can also install the LuckPerms plugin at this time if you have not already done so. **[[Click here for a tutorial.](https://luckperms.net/wiki/Installation)](https://luckperms.net/wiki/Installation)**
+You can also install the LuckPerms plugin at this time if you have not already done so. **[Click here for a tutorial.](https://luckperms.net/wiki/Installation)**
 
 > ℹ️ **Note:** You may see several errors or notices in your server's console when you first install the plugin, but this tutorial will clear those up. With the files now generated in your plugins directory, you can stop the server again and move to the next steps.
 
@@ -44,13 +45,13 @@ Locate and open the **keyinput.txt** file in the GSAuth folder on your server. Y
 - **api-key=YOUR_API_KEY_HERE**
 - **guild-id=YOUR_GUILD_ID_HERE**
 
-Copy and paste the API Key and Guild ID that we provided to you in your **[[Server Panel here](https://minecraft.gamersafer.com/panel/?action=keys)](https://minecraft.gamersafer.com/panel/?action=keys)** as shown in the screenshot above. Replace "YOUR_API_KEY_HERE" and "YOUR_GUILD_ID_HERE" with the appropriate keys. Then save and close the file.
+Copy and paste the API Key and Guild ID you received in the email that we sent to you after you signed up for the service, as shown in the screenshot above. Replace "YOUR_API_KEY_HERE" and "YOUR_GUILD_ID_HERE" with the appropriate keys. Then save and close the file.
 
-> ℹ️ **Note:** After you restart the server, this file will be reset as if you hadn't added your key and ID yet. That's normal. The key and ID have been encoded and stored elsewhere as an extra layer of protection. If you are ever in need of resetting your API Key, please **[[contact us](https://minecraft.gamersafer.com/2021/09/02/how-to-install-2fa-on-minecraft-servers-with-gamersafer/#zsvdcvrwgapcpvgfahpdpkfwtrtgvkfknvcw)](https://minecraft.gamersafer.com/2021/09/02/how-to-install-2fa-on-minecraft-servers-with-gamersafer/#zsvdcvrwgapcpvgfahpdpkfwtrtgvkfknvcw)** and we'll be happy to send you a new one.
+> ℹ️ **Note:** After you restart the server, this file will be reset as if you hadn't added your key and ID yet. That's normal. The key and ID have been encoded and stored elsewhere as an extra layer of protection. If you are ever in need of resetting your API Key, please **[contact us](https://gamersafer.com/contact)** and we'll be happy to send you a new one.
 
 ### 3. Connect your MySQL Database
 
-![Screen-Shot-2021-09-01-at-3 16 49-AM-1454x306x0x0x1454x306x1637207960](https://user-images.githubusercontent.com/73274299/194615556-25896446-8c3b-41ec-b563-5816a3a11232.png)
+![Screenshot 2022-10-07 140143](https://user-images.githubusercontent.com/73274299/194621711-b648bb82-405a-4566-9162-54fb8ad92635.png)
 
 *An example of the config.yml file where you'll add your MySQL database information*
 
@@ -79,9 +80,9 @@ In the same **config.yml** file in the GSAuth folder on your server, you will fi
 
 The first of those two lines, "minutes-until-reauth-needed:", allows you to set how long a player's authentication lasts before it expires. By default this is set to 1 minute, meaning that if the players log out and log back into the server in less than 1 minute, they will not need to reauthenticate with GamerSafer again. You can set this as high as you'd like, but the lower the number, the more secure.
 
-The second line, "url:", is where you want the plugin to generate a webserver for receiving the authentications from the GamerSafer service. When a player authenticates using our app, we will send a push notification to that webserver. You can change "https:" to "http:" if you are not using TLS, and the "[example.com:8001](http://example.com:8001/)" should be changed to the IP Address and open port you want the service to us
+The second line, "url:", is where you want the plugin to generate a webserver for receiving the authentications from the GamerSafer service. When a player authenticates using our app, we will send a push notification to that webserver. You can change "https:" to "http:" if you are not using TLS, and the "example.com:8001" should be changed to the IP Address and open port you want the service to us
 
-> **Our plugin will attempt to generate this webserver for you automatically. If it is not able to do so, you will see an error in the console when you restart the server. [[Contact us](https://minecraft.gamersafer.com/2021/09/02/how-to-install-2fa-on-minecraft-servers-with-gamersafer/#zsvdcvrwgapcpvgfahpdpkfwtrtgvkfknvcw)](https://minecraft.gamersafer.com/2021/09/02/how-to-install-2fa-on-minecraft-servers-with-gamersafer/#zsvdcvrwgapcpvgfahpdpkfwtrtgvkfknvcw) if you need support.**
+> **Our plugin will attempt to generate this webserver for you automatically. If it is not able to do so, you will see an error in the console when you restart the server. [Contact us](https://gamersafer.com/contact) if you need support.**
 
 > ℹ️ **Note:** Two additional lines for the certificate and private-key allow you to setup the TLS if you'd prefer "https:" for your webserver. If you use a shared server host, they may have information on their website, or you may need to contact their support, for opening an additional port for you to use on your service. This is very similar to what is done for Dynmap, Plan, and other plugins.
 
@@ -93,7 +94,7 @@ The second line, "url:", is where you want the plugin to generate a webserver fo
 
 Once again, in the same **config.yml** file as the previous step, look for the "gamersafer-required:" and "not-authenticated:" lines. These are both used in unique ways for various Minecraft use-cases. We explain the difference between gamersafer-required and notauth in the LuckPerms page.
 
-[[Setting Up LuckPerms Groups](https://www.notion.so/Setting-Up-LuckPerms-Groups-2c30c55e59e740aca6e774f0a98b3934)](https://www.notion.so/Setting-Up-LuckPerms-Groups-2c30c55e59e740aca6e774f0a98b3934)
+[Setting Up LuckPerms Groups](https://www.notion.so/Setting-Up-LuckPerms-Groups-2c30c55e59e740aca6e774f0a98b3934)
 
 > 📢 **"gamersafer-required" group *replaces*** all other permissions and groups that a player is in. When they authenticate, all other perms and groups they had before are restored.
 
@@ -162,11 +163,11 @@ Locate and open the **keyinput.txt** file in the GSAuth folder on your proxy. Yo
 
 Copy and paste the API Key and Guild ID that we provided to you in your **[[Server Panel here](https://minecraft.gamersafer.com/panel/?action=keys)](https://minecraft.gamersafer.com/panel/?action=keys)** as shown in the screenshot above. Replace "YOUR_API_KEY_HERE" and "YOUR_GUILD_ID_HERE" with the appropriate keys. Then save and close the file.
 
-> ℹ️ **Note:** After you restart the proxy, this file will be reset as if you hadn't added your key and ID yet. That's normal. The key and ID have been encoded and stored elsewhere as an extra layer of protection. If you are ever in need of resetting your API Key, please **[[contact us](https://minecraft.gamersafer.com/2021/09/02/how-to-install-2fa-on-minecraft-servers-with-gamersafer/#zsvdcvrwgapcpvgfahpdpkfwtrtgvkfknvcw)](https://minecraft.gamersafer.com/2021/09/02/how-to-install-2fa-on-minecraft-servers-with-gamersafer/#zsvdcvrwgapcpvgfahpdpkfwtrtgvkfknvcw)** and we'll be happy to send you a new one.
+> ℹ️ **Note:** After you restart the proxy, this file will be reset as if you hadn't added your key and ID yet. That's normal. The key and ID have been encoded and stored elsewhere as an extra layer of protection. If you are ever in need of resetting your API Key, please **[contact us](https://gamersafer.com/contact)** and we'll be happy to send you a new one.
 
 ### 4. Connect your MySQL Database
 
-![Screen-Shot-2021-09-01-at-3 16 49-AM-1454x306x0x0x1454x306x1637207960](https://user-images.githubusercontent.com/73274299/194616765-05688b4c-71d5-4a5f-b6bf-291cdfc4bbf4.png)
+![Screenshot 2022-10-07 140143](https://user-images.githubusercontent.com/73274299/194621711-b648bb82-405a-4566-9162-54fb8ad92635.png)
 
 *An example of the config.yml file where you'll add your MySQL database information*
 
@@ -197,7 +198,7 @@ The first of those two lines, "minutes-until-reauth-needed:", allows you to set 
 
 The second line, "url:", is where you want the plugin to generate a webserver for receiving the authentications from the GamerSafer service. When a player authenticates using our app, we will send a push notification to that webserver. You can change "https:" to "http:" if you are not using TLS, and the "[example.com:8001](http://example.com:8001/)" should be changed to the IP Address and open port you want the service to us
 
-> **Our plugin will attempt to generate this webserver for you automatically. If it is not able to do so, you will see an error in the console when you restart the server. [[Contact us](https://minecraft.gamersafer.com/2021/09/02/how-to-install-2fa-on-minecraft-servers-with-gamersafer/#zsvdcvrwgapcpvgfahpdpkfwtrtgvkfknvcw)](https://minecraft.gamersafer.com/2021/09/02/how-to-install-2fa-on-minecraft-servers-with-gamersafer/#zsvdcvrwgapcpvgfahpdpkfwtrtgvkfknvcw) if you need support.**
+> **Our plugin will attempt to generate this webserver for you automatically. If it is not able to do so, you will see an error in the console when you restart the server. [Contact us](https://gamersafer.com/contact) if you need support.**
 
 > ℹ️ **Note:** Two additional lines for the certificate and private-key allow you to setup the TLS if you'd prefer "https:" for your webserver. If you use a shared server host, they may have information on their website, or you may need to contact their support, for opening an additional port for you to use on your service. This is very similar to what is done for Dynmap, Plan, and other plugins.
 
