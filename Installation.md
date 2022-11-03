@@ -1,23 +1,6 @@
 **YouTube Video Tutorial:**
 [![maxresdefault](https://user-images.githubusercontent.com/73274299/194625720-b446de6e-282e-46b3-ad1c-661c95a58231.jpg)](https://www.youtube.com/watch?v=0chQR0G-QqA)
 
-# Dependencies
-
-## Requirements:
-
-- Java 16 or newer
-- Paper or Spigot 1.16.4 or newer
-- LuckPerms
-- MySQL or MariaDB
-- GamerSafer app for [iOS](https://apps.apple.com/us/app/gamersafer-your-gaming-id/id1534189320) or [Android](https://play.google.com/store/apps/details?id=com.gamersafer_app_9342&hl=en_CA&gl=US)
-- GSAuth API Key
-- An open port for communicating with our API
-
-**Soft Dependencies (Optional):**
-
-- ProtocolLib - Used for generating holograms in the onboarding world (you can alternatively use your own hologram method or disable the onboarding feature)
-- PlaceholderAPI - Messages and holograms support using Placeholders from other plugins
-
 **MiniMessage Support**
 
 The GSAuth and GSBans plugins support MiniMessage formatting for chat messages, holograms, and punishments. Learn more about how to use this at [the MiniMessage docs](https://docs.adventure.kyori.net/minimessage#the-components).
