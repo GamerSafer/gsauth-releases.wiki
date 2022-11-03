@@ -5,7 +5,7 @@
 
 The GSAuth and GSBans plugins support MiniMessage formatting for chat messages, holograms, and punishments. Learn more about how to use this at [the MiniMessage docs](https://docs.adventure.kyori.net/minimessage#the-components).
 
-# Installation - Single Standalone Server
+# Installation - Standalone Server
 
 > 🔑 **API Keys:** Within 24 hours after you sign up for the [GSAuth for Minecraft service](https://minecraft.gamersafer.com/pricing/), you will receive an email with your new API Key and Guild ID which you'll need in order to activate the plugin. If you have not received your Key within 24 hours, please [contact us](https://gamersafer.com/contact).
 
