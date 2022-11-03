@@ -15,7 +15,6 @@ If you see a line in your proxy's config.yml file, assume that it functions the 
 ```yaml
 verbose-logging: true
 verbose-logging-hide-reminders: false
-log-user-logins: true
 gamersafer-required:
    gs-required-allow-chat: false
    gs-required-allow-commands: false
@@ -23,8 +22,10 @@ gamersafer-required:
    gs-required-allow-blockbreak: false
    gs-required-allow-blockplace: false
    gs-required-allow-interact: false
+   gs-required-allow-interact-entity: false
    gs-required-allow-item-pickup-and-drop: false
    gs-required-allow-invincible: true
+   gs-required-allow-inventory-click: true
 not-authenticated:
    permissions-override-group: groupname
 authentication:
@@ -33,17 +34,31 @@ authentication:
       url: http://example.com:8001/
       certificate: /etc/ssl/cert.pem
       private-key: /etc/ssl/priv.pem
-enable-command-aliases: false
+enable-command-aliases: true
 db:
    type: MySQL
-   connection-string: jdbc:mysql://localhost:3306/database_name
+   address: localhost:3306
+   database: database_name
    user: mysqluser
    password: mysqlpass
 language: en-US
+ip-based-punishments: false
+blocked-commands-on-mute:
+- tell
+- t
+- reply
+- r
+- msg
+- mail
+- cmi reply
+- cmi msg
+- cmi mail send
+block-books-signs-on-mute: true
 single-server: true
 deop-on-logout: true
 onboarding-room: false
 force-onboarding-all-players: false
+force-player-look-up: true
 ```
 
  verbose-logging: true
@@ -63,22 +78,23 @@ There are four different types of messages that can be setup using the same mess
  Message Structure
 
 ```yaml
-actionbar-enabled: false
-actionbar-message: '&2Use GamerSafer to Authenticate'
-bossbar-enabled: false
-bossbar-message: '&2Use GamerSafer to Authenticate'
-bossbar-color: GREEN
-bossbar-style: SOLID
-bossbar-time: 30
-chat-enabled: false
-chat-message: '&3This is an example chat message that will be sent.'
-title-enabled: false
-title-message: '&9Example Title'
-subtitle-message: '&9Example Sub Title'
-title-time: 30
-commands-enabled: false
-commands: []
-timer-delay: 640
+   reminder:
+      actionbar-enabled: false
+      actionbar-message: ''
+      bossbar-enabled: false
+      bossbar-message: ''
+      bossbar-color: PURPLE
+      bossbar-style: SOLID
+      chat-enabled: false
+      chat-message: <color:#dedaff>Give the player the <color:#9a91e5>gsauth.message.reminder
+         <color:#dedaff>permission to send this message in chat on repeat with the
+         timer-delay below!
+      title-enabled: false
+      title-message: ''
+      subtitle-message: ''
+      commands-enabled: false
+      commands: []
+      timer-delay: 300
 ```
 
  gamersafer-required:
@@ -182,14 +198,14 @@ The GSAuth and GSBans plugins both support MiniMessage formatting for messages t
 messages:
    first-join:
       actionbar-enabled: true
-      actionbar-message: '&5Search for GamerSafer in your phone app store.'
+      actionbar-message: <color:#9a91e5>Search for GamerSafer in your phone app store.
       bossbar-enabled: false
       bossbar-message: ''
-      bossbar-color: BLUE
+      bossbar-color: PURPLE
       bossbar-style: SOLID
       chat-enabled: true
-      chat-message: '&5Welcome! Use <click:open_url:https://gamersafer.app/><#ededed>&l&nGamerSafer&r</click>
-         &5(<-link) to join our guild!'
+      chat-message: <color:#dedaff>Welcome! Use <click:open_url:'https://gamersafer.app/'><color:#9a91e5><bold><underlined>GamerSafer</click><reset>
+         <color:#dedaff>(<-link) to join our guild!
       title-enabled: false
       title-message: ''
       subtitle-message: ''
@@ -197,15 +213,33 @@ messages:
       commands: []
    rejoin:
       actionbar-enabled: false
-      actionbar-message: '&5Search for GamerSafer in your phone app store.'
+      actionbar-message: <color:#9a91e5>Search for GamerSafer in your phone's app
+         store.
       bossbar-enabled: true
-      bossbar-message: '&bAuthenticate with GamerSafer'
-      bossbar-color: BLUE
+      bossbar-message: <aqua>Authenticate with GamerSafer
+      bossbar-color: PURPLE
       bossbar-style: SOLID
       bossbar-time: 20
       chat-enabled: true
-      chat-message: '&5Welcome back! Check the <click:open_url:https://gamersafer.app/><#ededed>&l&nGamerSafer
-         App&r</click> &5to authenticate.'
+      chat-message: <color:#dedaff>Welcome back! Check the <click:open_url:'https://gamersafer.app/'><color:#9a91e5><bold><underlined>GamerSafer
+         app</click><reset> <color:#dedaff>to authenticate.
+      title-enabled: false
+      title-message: ''
+      subtitle-message: ''
+      commands-enabled: false
+      commands: []
+   rejoin-guild:
+      actionbar-enabled: false
+      actionbar-message: <color:#9a91e5>Search for GamerSafer in your phone's app
+         store.
+      bossbar-enabled: true
+      bossbar-message: <aqua>Authenticate with GamerSafer
+      bossbar-color: PURPLE
+      bossbar-style: SOLID
+      bossbar-time: 20
+      chat-enabled: true
+      chat-message: <color:#dedaff>Welcome back! Check the <click:open_url:'https://gamersafer.app/'><color:#9a91e5><bold><underlined>GamerSafer
+         app</click><reset> <color:#dedaff>to authenticate.
       title-enabled: false
       title-message: ''
       subtitle-message: ''
@@ -216,63 +250,111 @@ messages:
       actionbar-message: ''
       bossbar-enabled: false
       bossbar-message: ''
-      bossbar-color: BLUE
+      bossbar-color: PURPLE
       bossbar-style: SOLID
-      chat-enabled: true
-      chat-message: '&5Remember to authenticate with the <click:open_url:https://gamersafer.app/><#ededed>&l&nGamerSafer
-         App&r</click> &5!'
+      chat-enabled: false
+      chat-message: <color:#dedaff>Give the player the <color:#9a91e5>gsauth.message.reminder
+         <color:#dedaff>permission to send this message in chat on repeat with the
+         timer-delay below!
       title-enabled: false
       title-message: ''
       subtitle-message: ''
       commands-enabled: false
       commands: []
-      timer-delay: 3000
+      timer-delay: 300
+   reminder-guild:
+      actionbar-enabled: false
+      actionbar-message: ''
+      bossbar-enabled: false
+      bossbar-message: ''
+      bossbar-color: PURPLE
+      bossbar-style: SOLID
+      chat-enabled: false
+      chat-message: <color:#dedaff>Give the player the <color:#9a91e5>gsauth.message.reminder
+         <color:#dedaff>permission to send this message in chat on repeat with the
+         timer-delay below!
+      title-enabled: false
+      title-message: ''
+      subtitle-message: ''
+      commands-enabled: false
+      commands: []
+      timer-delay: 300
    success:
       actionbar-enabled: false
       actionbar-message: ''
       bossbar-enabled: false
       bossbar-message: ''
-      bossbar-color: BLUE
+      bossbar-color: PURPLE
       bossbar-style: SOLID
       chat-enabled: true
-      chat-message: '&5Success! You have authenticated and now have all your permissions.'
+      chat-message: <color:#dedaff>Success! You have authenticated and now have all
+         your permissions.
       title-enabled: true
-      title-message: '&5Success!'
-      subtitle-message: '&5Enjoy the server.'
+      title-message: <color:#dedaff>Success!
+      subtitle-message: <color:#9a91e5>Enjoy the server.
       title-time: 10
       commands-enabled: false
       commands: []
-   on-warning: You have been warned!
-   on-mute: You have been muted!
-   on-unmute: You have been unmuted. Please relog to be able to chat again.
+   success-guild:
+      actionbar-enabled: false
+      actionbar-message: ''
+      bossbar-enabled: false
+      bossbar-message: ''
+      bossbar-color: PURPLE
+      bossbar-style: SOLID
+      chat-enabled: true
+      chat-message: <color:#dedaff>Success! You have authenticated and now have all
+         your permissions.
+      title-enabled: true
+      title-message: <color:#dedaff>Success!
+      subtitle-message: <color:#9a91e5>Enjoy the server.
+      title-time: 10
+      commands-enabled: false
+      commands: []
+   on-warning: <color:#d84684><b>YOU HAVE BEEN WARNED!</b><color:#dedaff>
+   on-mute: |-
+      <color:#d84684>----------------------
+
+      <color:#d84684><b>YOU HAVE BEEN MUTED!</b>
+      <color:#9a91e5>For: <color:#dedaff>{category} - {reason}
+      <color:#9a91e5>Duration: <color:#dedaff>{until}
+
+      <color:#d84684>----------------------
+   on-unmute: <color:#9a91e5><b>You have been unmuted.</b>
    ban-screen:
       permanent: |-
-         <red>You are banned from this server!
+         <color:#d84684>You are banned from this server!
 
-         <#FFAA00>Banned on: <#ededed>{date}
-         <#FFAA00>Banned by: <#ededed>{staff}
-         <#FFAA00>Reason: <#ededed>{category} - {reason}
+         <color:#9a91e5>Banned on: <color:#dedaff>{date}
+         <color:#9a91e5>Banned by: <color:#dedaff>{staff}
+         <color:#9a91e5>Reason: <color:#dedaff>{category} - {reason}
 
-         <red>You are permanently banned
+         <color:#d84684>You are permanently banned
 
-         <#ededed>Please contact us if you have any questions.
+         <color:#dedaff>Please contact us if you have any questions.
+   tempban-screen:
       temporary: |-
-         <red>You are banned from this server!
+         <color:#d84684><b>You are banned from this server!<reset>
 
-         <#FFAA00>Banned on: <#ededed>{date}
-         <#FFAA00>Banned by: <#ededed>{staff}
-         <#FFAA00>Reason: <#ededed>{category} - {reason}
+         <color:#9a91e5>Banned on: <color:#dedaff>{date}
+         <color:#9a91e5>Banned by: <color:#dedaff>{staff}
+         <color:#9a91e5>Reason: <color:#dedaff>{category} - {reason}
 
-         <red>You are banned until: <#ededed>{until}
+         <color:#d84684>You are banned until: <color:#dedaff>{until}
 
-         <#ededed>Please contact us if you have any questions.
+         <color:#dedaff>Please contact us if you have any questions.
    kick-screen: |-
-      <red>You have been kicked from this server!
+      <color:#d84684><b>You have been kicked from this server!<reset>
 
-      <#FFAA00>Kicked by: <#ededed>{staff}
-      <#FFAA00>Reason: <#ededed>{category} - {reason}
+      <color:#9a91e5>Kicked by: <color:#dedaff>{staff}
+      <color:#9a91e5>Reason: <color:#dedaff>{category} - {reason}
 
-      <#ededed>Future rule-breaking may result in stronger punishments.
+      <color:#d84684>Future rule-breaking may result in stronger punishments.
+   kick-unlinked-screen: |-
+      <color:#d84684><b>Your GamerSafer account was unlinked from this server!<reset>
+
+      <color:#d84684>Please rejoin to link your GS account.
+   kick-1191plus-onchat-screen: <color:#d84684><b>You are muted!<reset>
 ```
 
  first-join, rejoin, reminder, and success
@@ -282,22 +364,23 @@ There are four different types of messages that can be setup using the same mess
  Message Structure
 
 ```yaml
-actionbar-enabled: false
-actionbar-message: '&2Use GamerSafer to Authenticate'
-bossbar-enabled: false
-bossbar-message: '&2Use GamerSafer to Authenticate'
-bossbar-color: GREEN
-bossbar-style: SOLID
-bossbar-time: 30
-chat-enabled: false
-chat-message: '&3This is an example chat message that will be sent.'
-title-enabled: false
-title-message: '&9Example Title'
-subtitle-message: '&9Example Sub Title'
-title-time: 30
-commands-enabled: false
-commands: []
-timer-delay: 640
+   reminder:
+      actionbar-enabled: false
+      actionbar-message: ''
+      bossbar-enabled: false
+      bossbar-message: ''
+      bossbar-color: PURPLE
+      bossbar-style: SOLID
+      chat-enabled: false
+      chat-message: <color:#dedaff>Give the player the <color:#9a91e5>gsauth.message.reminder
+         <color:#dedaff>permission to send this message in chat on repeat with the
+         timer-delay below!
+      title-enabled: false
+      title-message: ''
+      subtitle-message: ''
+      commands-enabled: false
+      commands: []
+      timer-delay: 300
 ```
 
 ## onboarding.yml
@@ -484,39 +567,237 @@ plugin:
    prefix: '[GSAuth] '
 command:
    auth-disabled: Authentication disabled! Locally stored ban, mute, and report data
-      still used.!
+      still used!
    no-permission: <red>You are not permitted to use this command!
+   permban-no-permission: <red>You are not permitted to permanently ban players! Please
+      specify the duration.
+   permipban-no-permission: <red>You are not permitted to permanently IP-ban players!
+      Please specify the duration.
+   permmute-no-permission: <red>You are not permitted to permanently mute players!
+      Please specify the duration.
+   ipban-no-address: <red>Unable to IP-ban {player}. The last time they joined the
+      server this feature was disabled. Banning their username...
+   not-in-console: <red>This command must be run from console!
    auth-enabled: Authentication enabled!
    invalid-category: <red>Invalid category!
+   ip-punishments-disabled: <red>For legal reasons, this feature is disabled by default.
+      Please enable it in GSBans config.yml
    no-reason: <red>No reason provided!
-   player-now-banned: Player {player} is now banned!
+   player-now-banned: Player {player} is now permanently banned!
+   player-now-banned-broadcast: '{player} was permanently banned by {reporter} for
+      {reason}'
+   player-now-tempbanned: Player {player} is now temporary banned until {until}
+   player-now-tempbanned-broadcast: '{player} was temporary banned until {until} by
+      {reporter} for {reason}'
    player-already-banned: <red>Player {player} is already banned!
+   player-now-ipbanned: Player {player} is now permanently IP-banned!
+   player-now-ipbanned-broadcast: '{player} permanently IP-banned by {reporter} for
+      {reason}'
+   player-now-iptempbanned: Player {player} is now temporary IP-banned until {until}
+   player-now-iptempbanned-broadcast: '{player} was temporary IP-banned until {until}
+      by {reporter} for {reason}'
+   player-already-ipbanned: <red>Player {player} is already IP-banned!
    integration-not-found: <red>Integration '{integration}' not loaded/found!
-   integration-imported: Data imported from {integration}. Uninstall {integration}
-      to prevent potential conflicts.
+   integration-imported: <red>{records} records imported from {integration}. Uninstall
+      {integration} to prevent potential conflicts.
    kicked: Player {player} kicked!
+   kicked-broadcast: '{player} was kicked by {reporter} for {reason}'
    not-online: <red>Player {player} is not online!
    player-not-found: <red>Could not find a player by that name!
    already-linked: Already linked
    linking-started: Account linking process started
-   player-now-muted: Player {player} is now muted!
+   not-linked: Player {player} has not linked their account to the server
+   player-now-tempmuted: Player {player} is now temporary muted until {until}
+   player-now-tempmuted-broadcast: '{player} was temporary muted until {until} by
+      {reporter} for {reason}'
    player-now-muted-permanently: Player {player} is now muted permanently!
+   player-now-muted-permanently-broadcast: '{player} was muted permanently by {reporter}
+      for {reason}'
    reloaded: Reloaded!
+   reloaded-gsroom: Reloaded holograms and lectern book.
    page-number-positive: <red>The page parameter has to be a positive number!
    no-reports-server: <red>No reports found on this server!
    no-reports-player: <red>No reports found for {player}!
+   no-bans-player: <red>No bans found for {player}!
+   no-warns-player: <red>No warns found for {player}!
+   no-kicks-player: <red>No kicks found for {player}!
+   no-mutes-player: <red>No mutes found for {player}!
    player-now-unbanned: Player {player} is now unbanned!
+   player-now-unbanned-broadcast: '{player} was unbanned!'
    player-not-banned: <red>Player {player} is not banned!
+   player-not-banned-but-ipbanned: <red>Player {player} is IP-banned! Please use the
+      /gsunbanip command
+   player-now-ipunbanned: Player {player} is now IP-unbanned!
+   player-now-ipunbanned-broadcast: '{player} was IP-unbanned!'
+   player-not-ipbanned: <red>Player {player} is not IP-banned!
+   player-not-ipbanned-but-banned: <red>Player {player} is not IP-banned, they were
+      a regular ban! Please use the /gsunban command
    player-now-unmuted: Player {player} is now unmuted!
+   player-now-unmuted-broadcast: '{player} was unmuted!'
    player-not-muted: <red>Player {player} is not muted!
    player-now-warned: Player {player} is now warned!
+   player-now-warned-broadcast: '{player} was warned by {reporter} for {reason}'
    report-history-header: 'Server Report History: Page {page}/{pagecount}'
    report-list-header: 'Player Report List for {player}: Page {page}/{pagecount}'
-   reloaded-gsroom: Reloaded holograms and lectern book.
+   ban-list-header: 'Player Ban List for {player}: Page {page}/{pagecount}'
+   warn-list-header: 'Player Warn List for {player}: Page {page}/{pagecount}'
+   kick-list-header: 'Player Kick List for {player}: Page {page}/{pagecount}'
+   mute-list-header: 'Player Mute List for {player}: Page {page}/{pagecount}'
+   internal-error: An internal error occurred
+   check-none: <red>Unable to detect any ALT for {player}
+   check-no-display-perm: <red>You don't have the permission to see any ALT type.
+      ({gsalts_perm} and {ipalts_perm})
+   check-header-gs: '{player}''s ALTs by GS ({count} total):'
+   check-header-ip: '{player}''s ALTs by IP ({count} total):'
+   check-entry: '{id}. {alt_name}'
+   check-entry-age: '{id}. {alt_name} | Age: {age_group} | Age confidence: {age_confidence}'
+   forward-no-players: Unable to forward this command to the proxy, there must be
+      at least one player online
+   forward-success: Attempting to send to proxy console. See proxy logs for confirmation.
+      It is HIGHLY recommended to run these commands in-game or via the proxy console.
+   gsroom-sent: '{player} has been sent to the onboarding room.'
+   gsroom-sent-linked: '{player} has been sent to the onboarding room. They have already
+      linked their GS account.'
 snip:
    player-name: player name
    category: category
    reason: reason
    integration: integration
    by: by
+categories:
+   botting: Botting
+   bullying: Bullying
+   doxing: Doxing
+   excessive_blaming: Excessive Blaming
+   exploiting_mechanics: Exploiting Mechanics
+   extremism: Extremism
+   farming: Farming
+   griefing_players: Griefing Players
+   griefing_server_or_staff: Griefing Server or Staff
+   grooming: Grooming
+   hacking: Hacking
+   homophobia: Homophobia
+   hostility: Hostility
+   identity_theft: Identity Theft
+   inappropriate_content: Inappropriate Content
+   irl_trades: IRL Trades
+   mobbing: Mobbing
+   other: Other
+   payment_dispute: Payment Dispute
+   punishment_evasion: Punishment Evasion
+   racism: Racism
+   relentless_msg: Relentless Msg
+   sabotaging: Sabotaging
+   scamming: Scamming
+   self-ban_request: Self-Ban Request
+   self-harm_others: Self-Harm Others
+   self-harm_self: Self-Harm Self
+   sexism: Sexism
+   sexual_misconduct: Sexual Misconduct
+   smurfing: Smurfing
+   spamming: Spamming
+   staff_impersonation: Staff Impersonation
+   staff_abusing_power: Staff Abusing Power
+   stalking: Stalking
+   swatting: Swatting
+   swearing: Swearing
+   trolling: Trolling
+   violent_threat: Violent Threat
+   xenophobia: Xenophobia
+log:
+   player:
+      joined-first-time: Player {player} has joined for the first time.
+      joined-know-player: Player {player} has joined, is a known player.
+      joined-has-gamersafer: Player {player} has joined, has a GamerSafer account!
+      joined-does-not-have-gamersafer: Player {player} does not have a connected GamerSafer
+         account!
+      link-successful: Player {player} has successfully linked their account to the
+         server
+      link-failed: Player {player} has failed to link their account to the server
+      link-error: Error while handling invite for player {player}!
+      unlink-successful: Player {player}'s account was successfully unlinked from
+         the server
+      auth-successful: Player {player} has successfully authenticated with GamerSafer
+         account
+      auth-failed: Player {player} failed to authenticate with GamerSafer account
+      auth-error: Error while handling verify for player {player}!
+      still-not-authed: Player {player} is still not authenticated. Sending Reminder
+         Message if one is set in messages.yml.
+      adding-required-perms: 'Removing all groups ({removed_groups}) from {player}
+         and adding the required groups: {groups}'
+      removing-required-perms: 'Restoring all groups ({restored_groups}) of {player}
+         and removing the required groups: {groups}'
+      adding-not-authed-group: Adding the not-authed group to {player}
+      removing-not-authed-group: Removing the not-authed group from {player}
+      deoping: Deoping player {player}
+   db:
+      type-not-implemented: 'Failed to establish a connection with the database: Database
+         type {type} not fully implemented!'
+      failed-to-connect: Failed to establish a connection with the database. Did you
+         set it up in the config.yml?
+      failed-fixup: Failed to fixup old database layout
+      failed-migration: Error while executing migration {migration}
+      executing-migration: Executing migration {migration}
+      fixup: Fixing old database layout with migration {migration}
+   integration:
+      loaded: Loaded {integration} integration
+      shutdown-failed: Error while shutting down {integration} integration
+      dispatch-ban-failed: Error while dispatching ban to {integration} integration
+      dispatch-unban-failed: Error while dispatching unban to {integration} integration
+      dispatch-mute-failed: Error while dispatching mute to {integration} integration
+      dispatch-unmute-failed: Error while dispatching unmute to {integration} integration
+      dispatch-warning-failed: Error while dispatching warning to {integration} integration
+      dispatch-kick-failed: Error while dispatching kick to {integration} integration
+      import-bans-failed: Error while importing bans from {integration}!
+      import-mutes-failed: Error while importing mutes from {integration}!
+      import-warnings-failed: Error while importing warnings from {integration}!
+      import-kicks-failed: Error while importing kicks from {integration}!
+   permission:
+      using-plugin: Using {plugin} for permissions
+      no-plugin-found: Could not find a supported permissions plugin
+      override-group-not-found: Cannot find permissions override group '{group}'!
+         Change this in config.yml or create the group in your permissions manager.
+      usergroups-file-failed: 'Error while creating the user groups file: {exception}'
+      usergroups-save-failed: 'Failed to save user groups: {exception}'
+      server-not-blocked: You have not blocked the `{permission}` permission for players
+         required to use GamerSafer, so players can run `/server` commands
+   webhook:
+      error: 'Error while handling webhook: {exception}. Data {data}'
+      started: Started webhook server on port {port}
+      start-failed: Failed to start webhook server on port {port} {exception}
+      tls-init: Initing TLS for webhook
+      tls-file-failed: Failed to init TLS for webhook! The TLS certificate or private
+         key cannot be accessed. Did you set it up properly in the config.yml? Also,
+         ensure the certificate and file have appropriate file access permissions.
+      tls-other-failed: Failed to init TLS for webhook! Did you set it up properly
+         in the config.yml?
+   keymanager:
+      load-failed: 'KeyManager: Failed to load keys: {exception}'
+      importing: 'KeyManager: Importing keys'
+      import-failed: 'KeyManager: Failed to import keys: {exception}'
+      loading-keys: 'KeyManager: Loading keys'
+   plugin:
+      init-failed: Failed to initialize Plugin! Look for problems above.
+      shutdown: Shutting down...
+      loaded-standalone: GSAuth Plugin loaded in single server / standalone mode.
+      loaded-with-proxy: GSAuth Plugin loaded in server network / proxy mode.
+   category:
+      name-missing: The name of the category '{category}' is missing from the language
+         file
+      name-duplicate: The names of the categories '{left}' and '{right}' are equals.
+         Category names must be unique! Please update your language file. Using the
+         default value for '{right}'
+   missing-apikey: GSAuth Plugin is installed and using local data but NOT active
+      with the service! Please put your API Key AND Guild ID in keyinput.txt and restart
+      the server.
+   api-connection-successful: Connection to API successful
+   reports-submitted: Submitted {count} reports to the API
+   reports-submit-failed: Failed to submit {count} reports to the API
+player-preferences:
+   adult-chat-disabled: The chat feature is exclusive for youth. You verified yourself
+      with an adult (18+) GamerSafer account, so chat is disabled.
+   youth-chat-disabled: The chat feature is exclusive for youth. You verified yourself
+      with an adult (18+) GamerSafer account, so chat is disabled.
+   minor-chat-disabled: The chat feature is exclusive for youth. You verified yourself
+      with an adult (18+) GamerSafer account, so chat is disabled.
 ```
