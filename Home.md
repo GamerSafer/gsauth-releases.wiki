@@ -89,3 +89,33 @@ a new line.
 Throughout the onboarding configuration, you will encounter location strings. Location strings are in the format
 of `X;Y;Z`, where `X`, `Y`, and `Z` are the desired coordinates. These may be integers (i.e. `1`) or decimal numbers (
 i.e. `2.25`).
+
+## Frequently Asked Questions
+
+### If I run a proxy network, do I need to install the GSAuth plugin on every server?
+
+Not necessarily. The GSAuth plugin installed on your proxy will communicate with other installs of the GSAuth plugin and LuckPerms if you use a single LuckPerms database for all of your servers to run off of.
+
+When you install GSAuth on your network, you have three options:
+
+- Install the plugin on your Proxy and on every server on that network
+- Install the plugin on your Proxy and on the Hub servers on that network
+- Install the plugin in standalone mode on every individual server on the network
+
+The second option is commonly chosen since many networks have just a few Hub servers that all players are forced onto. If players have to authenticate before they can warp to another server on the network, then the network can be protected with minimal plugin installs and configurations.
+
+Make sure to set `single-server: false` in config.yml if you are installing the plugin on the proxy.
+
+### Will GamerSafer work on a reverse proxy?
+
+As long as the webhooks are generated properly, the configured port in config.yml is open to communicate with the GamerSafer API, and all other software requirements are met, a reverse-proxy setup should work fine.
+
+### What information is sent over the API calls?
+
+- Unique QR code payload with Guild ID attached so the GS app can invite the player to join
+- Success of player authentication and guild acceptance with the app
+- UUID during the guild invite process so we can match the generated QR code with the player
+- guildMemberId of the player (generated after the guild invite is accepted - we don't send the actual username, but instead a unique ID specific to your Guild, so even if someone was able to see the list of guildMemberIds on your server they wouldn't know the GamerSafer profile it's connected to)
+- Our confidence level on whether they are a minor, teen, or adult - for example, if they say they are a minor but our AI believes they are not a minor. We do not send the actual age or other contact or personal data
+- In the future we'll send player gaming preferences that they can optionally set in our app which your server can use to tailor features and content for them
+- If you use our ban and punishment commands there would be additional info sent so we can prevent players using alts to ban evade
