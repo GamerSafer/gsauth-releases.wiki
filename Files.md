@@ -54,7 +54,7 @@ This will show all messages from the GSAuth plugin in your console. When getting
 
 You can reduce the amount of messages the GSAuth plugin sends to console and only see the most important verbose messages by setting this to "true", which will hide all of the reminder messages that are sent to players by the plugin if they haven't yet authenticated.
 
-## messages:
+ messages:
 
  first-join, rejoin, reminder, and success
 
