@@ -166,10 +166,12 @@ private-key: /etc/ssl/priv.pem
  db:
 
 ```yaml
-type: MySQL
-connection-string: jdbc:mysql://IPADDRESS:3306/DATABASENAME
-user: DBUSERNAME
-password: PASSWORD
+db:
+   type: MySQL
+   address: localhost:3306
+   database: database_name
+   user: mysqluser
+   password: mysqlpass
 ```
 
  single-server: true
@@ -478,7 +480,7 @@ lectern:
   facing-direction: SOUTH
   lectern-pages:
     - "Make sure you read the holograms around this island to get started with GamerSafer!<br><br><br>Search for the free app in the iOS or Android app stores."
-    - "Learn more at <click:open_url:https://gamersafer.app/>gamersafer.app<br><click:open_url:https://gamersafer.app/>&n(click me)</click>"
+    - "Learn more at <click:open_url:https://gamersafer.app/>gamersafer.app<br><click:open_url:'https://gamersafer.app/'><underlined>(click me)</click>"
 ```
 
  player-spawn
