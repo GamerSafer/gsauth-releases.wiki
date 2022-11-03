@@ -84,7 +84,7 @@
 
 ## Configuration
 
-#### Onboarding Room
+**Onboarding Room**
 
 When configuring book pages for the onboarding room's lectern stand, you may use `<br>` in your page string to represent
 a new line.
