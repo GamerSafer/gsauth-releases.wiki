@@ -95,7 +95,7 @@ i.e. `2.25`).
 
 ## Frequently Asked Questions
 
-### If I run a proxy network, do I need to install the GSAuth plugin on every server?
+**If I run a proxy network, do I need to install the GSAuth plugin on every server?**
 
 Not necessarily. The GSAuth plugin installed on your proxy will communicate with other installs of the GSAuth plugin and LuckPerms if you use a single LuckPerms database for all of your servers to run off of.
 
@@ -109,11 +109,11 @@ The second option is commonly chosen since many networks have just a few Hub ser
 
 Make sure to set `single-server: false` in config.yml if you are installing the plugin on the proxy.
 
-### Will GamerSafer work on a reverse proxy?
+**Will GamerSafer work on a reverse proxy?**
 
 As long as the webhooks are generated properly, the configured port in config.yml is open to communicate with the GamerSafer API, and all other software requirements are met, a reverse-proxy setup should work fine.
 
-### What information is sent over the API calls?
+**What information is sent over the API calls?**
 
 - Unique QR code payload with Guild ID attached so the GS app can invite the player to join
 - Success of player authentication and guild acceptance with the app
