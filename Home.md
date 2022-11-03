@@ -1,3 +1,7 @@
+## Need help?
+* **[Join our Support Discord](https://discord.gg/rwybDrg)**
+* **[Contact Us](mailto:support@gamersafer.com)**
+
 ## Dependencies
 
 - Java 16 or newer
@@ -10,7 +14,6 @@
 - _Optional:_ ProtocolLib for onboarding room holograms.
 - _Optional:_ PlaceholderAPI for placeholders.
 - _Optional:_ Multiverse-Core to manage the onboarding room.
-- _Optional:_ LiteBans to sync punishments.
 
 ## Commands
 
