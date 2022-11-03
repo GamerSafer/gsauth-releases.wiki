@@ -69,34 +69,6 @@ This will show all messages from the GSAuth plugin in your console. When getting
 
 You can reduce the amount of messages the GSAuth plugin sends to console and only see the most important verbose messages by setting this to "true", which will hide all of the reminder messages that are sent to players by the plugin if they haven't yet authenticated.
 
- messages:
-
- first-join, rejoin, reminder, and success
-
-There are four different types of messages that can be setup using the same message structure outlined below. You can change the messaging for each player depending on the event or activity that triggers the message.
-
- Message Structure
-
-```yaml
-   reminder:
-      actionbar-enabled: false
-      actionbar-message: ''
-      bossbar-enabled: false
-      bossbar-message: ''
-      bossbar-color: PURPLE
-      bossbar-style: SOLID
-      chat-enabled: false
-      chat-message: <color:#dedaff>Give the player the <color:#9a91e5>gsauth.message.reminder
-         <color:#dedaff>permission to send this message in chat on repeat with the
-         timer-delay below!
-      title-enabled: false
-      title-message: ''
-      subtitle-message: ''
-      commands-enabled: false
-      commands: []
-      timer-delay: 300
-```
-
  gamersafer-required:
 
 Any player with any "gamersafer.required.GROUPNAME" permission in LuckPerms will have the following settings forced on them until they authenticate with the GamerSafer app.
