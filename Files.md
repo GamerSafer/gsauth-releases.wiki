@@ -46,21 +46,21 @@ onboarding-room: false
 force-onboarding-all-players: false
 ```
 
-### verbose-logging: true
+ verbose-logging: true
 
 This will show all messages from the GSAuth plugin in your console. When getting support, it is best to include verbose logs to the GamerSafer team so they can identify where there may be problems.
 
-### verbose-logging-hide-reminders: true
+ verbose-logging-hide-reminders: true
 
 You can reduce the amount of messages the GSAuth plugin sends to console and only see the most important verbose messages by setting this to "true", which will hide all of the reminder messages that are sent to players by the plugin if they haven't yet authenticated.
 
 ## messages:
 
-### first-join, rejoin, reminder, and success
+ first-join, rejoin, reminder, and success
 
 There are four different types of messages that can be setup using the same message structure outlined below. You can change the messaging for each player depending on the event or activity that triggers the message.
 
-### Message Structure
+ Message Structure
 
 ```yaml
 actionbar-enabled: false
@@ -81,49 +81,49 @@ commands: []
 timer-delay: 640
 ```
 
-### gamersafer-required:
+ gamersafer-required:
 
 Any player with any "gamersafer.required.GROUPNAME" permission in LuckPerms will have the following settings forced on them until they authenticate with the GamerSafer app.
 
-### gs-required-allow-chat: true
+ gs-required-allow-chat: true
 
 When set to false, players that are required to authenticate with GamerSafer will not be able to send chat messages to the server until they authenticate with the app.
 
-### gs-required-allow-commands: false
+ gs-required-allow-commands: false
 
 Allows or denies the ability for gsrequired players to run commands until they authenticate with the app.
 
 ℹ️ When editing this option on a single server, this does not apply to the proxy-level commands like "/server {servername}". Use a combination of the proxy-level GSAuth plugin config and LuckPerms contexts to disable proxy-level commands.
 
-### gs-required-allow-movement: true
+ gs-required-allow-movement: true
 
 Allows or prohibits the player from moving outside of the single block space that they spawn in on when they join the server. They can still move their head around.
 
 🎥 If the player's camera stutters a lot, it is likely because they spawned in the air and are falling before being teleported back to where they were.
 
-### gs-required-allow-blockbreak: false
+ gs-required-allow-blockbreak: false
 
 Allows or denies all block breaking before authenticating.
 
-### gs-required-allow-blockplace: false
+ gs-required-allow-blockplace: false
 
 Allows or denies all block placing before authenticating.
 
-### gs-required-allow-interact: false
+ gs-required-allow-interact: false
 
 Allows or denies all interaction with entities, doors, buttons, etc... before authenticating.
 
-### gs-required-allow-item-pickup-and-drop: false
+ gs-required-allow-item-pickup-and-drop: false
 
 Allows or denies picking up or dropping items before authenticating.
 
-### gs-required-allow-invincible: true
+ gs-required-allow-invincible: true
 
 Allows or denies the player taking damage from other players, mobs, or events before authenticating. This is to prevent players from being killed while in the process of authenticating or joining the server's Guild.
 
-### not-authenticated:
+ not-authenticated:
 
-### permissions-override-group: noauth
+ permissions-override-group: noauth
 
 The name of the LuckPerms group that is ***added*** to all players when they join the server. Once a player authenticates, this group is removed from the player. Give this group a higher weight than the other groups so that the permissions you set there override all others.
 
@@ -131,13 +131,13 @@ The name of the LuckPerms group that is ***added*** to all players when they joi
 
 ⚠️ If this group does not exist in LuckPerms, the GSAuth plugin will not be activated.
 
-### authentication:
+ authentication:
 
-### minutes-until-reauth-needed: 1
+ minutes-until-reauth-needed: 1
 
 Can be any positive integer or 0
 
-### webhook:
+ webhook:
 
 ```yaml
 url: http://localhost:8001/
@@ -145,9 +145,9 @@ certificate: /etc/ssl/cert.pem
 private-key: /etc/ssl/priv.pem
 ```
 
-### enable-command-aliases: false
+ enable-command-aliases: false
 
-### db:
+ db:
 
 ```yaml
 type: MySQL
@@ -156,15 +156,15 @@ user: DBUSERNAME
 password: PASSWORD
 ```
 
-### single-server: true
+ single-server: true
 
-### deop-on-logout: true
+ deop-on-logout: true
 
-### onboarding-room: false
+ onboarding-room: false
 
-### force-onboarding-all-players: false
+ force-onboarding-all-players: false
 
-### language: en-US
+ language: en-US
 
 GSAuth includes the ability to select the language translation you want for many of the messages through the plugin. You can learn more about the options that are available, and even submit your own translation to another language, below on this page.
 
@@ -174,7 +174,7 @@ The messages.yml file includes all messages shown to the player relating to auth
 
 The authentication-related messages (first-join, rejoin, reminder, and success) also include a section called `commands:` where you can include commands that are executed on each event.
 
-### MiniMessage Support
+ MiniMessage Support
 
 The GSAuth and GSBans plugins both support MiniMessage formatting for messages to players, holograms, and punishment messages. Learn more about how to use this at [https://docs.adventure.kyori.net/minimessage#the-components](https://docs.adventure.kyori.net/minimessage#the-components)
 
@@ -275,11 +275,11 @@ messages:
       <#ededed>Future rule-breaking may result in stronger punishments.
 ```
 
-### first-join, rejoin, reminder, and success
+ first-join, rejoin, reminder, and success
 
 There are four different types of messages that can be setup using the same message structure outlined below. You can change the messaging for each player depending on the event or activity that triggers the message.
 
-### Message Structure
+ Message Structure
 
 ```yaml
 actionbar-enabled: false
@@ -314,7 +314,7 @@ Use the command "**/gsroom reload**" to reload the lectern and holograms without
 
 Throughout the onboarding configuration, you will encounter location strings. Location strings are in the format of `X;Y;Z`, where `X`, `Y`, and `Z` are the desired coordinates. These may be integers (i.e. `1`) or decimal numbers (i.e. `2.25`).
 
-### MiniMessage Support
+ MiniMessage Support
 
 The GSAuth and GSBans plugins both support MiniMessage formatting for messages to players, holograms, and punishment messages. Learn more about how to use this at [https://docs.adventure.kyori.net/minimessage#the-components](https://docs.adventure.kyori.net/minimessage#the-components)
 
@@ -398,7 +398,7 @@ lectern:
     - "Learn more at <click:open_url:https://gamersafer.app/>gamersafer.app<br><click:open_url:https://gamersafer.app/>&n(click me)</click>"
 ```
 
-### player-spawn
+ player-spawn
 
 ```yaml
 player-spawn:
@@ -406,7 +406,7 @@ world-name: gamersafer-room
 location: 0.5;51.0;-0.5;-180.0;-8.0
 ```
 
-### holograms
+ holograms
 
 ⚠️ You must install ProtocolLib in order to use our built-in holograms feature for the onboarding world.
 
@@ -434,7 +434,7 @@ holograms:
       - '&byour account and our server.'
 ```
 
-### lectern
+ lectern
 
 When configuring book pages for the onboarding room's lectern stand, you may use `<br>` in your page string to represent a new line.
 
@@ -448,7 +448,7 @@ lectern:
 ```
 ## keyinput.txt
 
-### Input your API Key and Guild ID
+ Input your API Key and Guild ID
 
 ![Screen-Shot-2021-09-01-at-3 02 58-AM-2106x296x0x0x2106x296x1637207992](https://user-images.githubusercontent.com/73274299/199821257-52d79969-9c41-4e05-87b4-8c6b83f6fe2b.png)
 *An example of the keyinput.txt file where you'll paste your API Key and Guild ID*
@@ -471,11 +471,11 @@ GamerSafer comes with a localization feature for translating many lines of text 
 - **pl-PL | Polish**
 - **de-DE | German**
 
-### Changing the Language
+ Changing the Language
 
 In order to select the language you would like to use, go to the `config.yml` file and look for the `language: en-US` line. Change `en-US` to the language you’d like listed above.
 
-### Default en-US.yml Language File
+ Default en-US.yml Language File
 
 If you would like to contribute to the translations of the GSAuth plugin, use the template below and contact us to send your proposed translation for us to include.
 
