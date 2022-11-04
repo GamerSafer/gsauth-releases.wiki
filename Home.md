@@ -1,7 +1,7 @@
 ## Need help?
 * **[Join our Support Discord](https://discord.gg/rwybDrg)**
 * **[Contact Us](mailto:support@gamersafer.com)**
-* **[Submit an Issue/Bug Report](https://github.com/GamerSafer/gsauth-releases/issues)
+* **[Submit an Issue/Bug Report](https://github.com/GamerSafer/gsauth-releases/issues)**
 
 ## Dependencies
 
