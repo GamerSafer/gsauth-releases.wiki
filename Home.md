@@ -20,6 +20,7 @@
 | /gsunlink                                                                                     | Unlinks the player's GamerSafer account if linked                       |
 | /gsreload                                                                             | Reloads the plugin configuration                                        |
 
+*Note: Other commands registered by GSAuth are used for verification purposes only.*
 ## Permissions
 
 | Permission          | Description                                                                                                         |
@@ -29,14 +30,54 @@
 | gsauth.link.other   | Allow to target other players with /gslink                                                                          |
 | gsauth.verify       | If a player has this permission they will be required to authenticate/link their account when joining their server. |
 
+## Authentication Processes
+
+When a player is given the ``gsauth.verify`` permission, they will be required to complete authentication before being able to do certain things on your server. This can be configured in the ``verification-state-permissions`` sections in your ``config.yml`` in both your proxy and standalone server.
+
+### Account Linking
+This indicates the process of linking your Minecraft account with your GamerSafer account. This is done by first scanning a QR code in the app, which is presented from an in-game menu.
+
+<img src="https://github.com/GamerSafer/gsauth-releases/assets/23108066/00f1e5de-57bb-4c79-8e25-aa2454d078c1" width="400" />
+
+*Example linking menu*
+
+Once you have completed the scanning, by **clicking** on the Emerald Block GSAuth will confirm your authentication.
+
+### Account Verification
+This indicates the process of authenticating your already linked GamerSafer account. This is to ensure that you are truly the person using your current Minecraft account. This is done by authenticating via the GamerSafer app, which is done by interacting with the prompted notification.
+
+<img src="https://github.com/GamerSafer/gsauth-releases/assets/23108066/7122df10-18e4-4bb7-b79d-97fc02b3713c" width="400" />
+
+*Example authentication menu*
+
+When completing the verification via the GamerSafer app, you must click on the *Click to Confirm* text to confirm your verification. 
+
 ## Configuration
 
+### Backend vs Local
+GSAuth is split into a ``backend`` vs ``local`` configuration section in your ``config.yml``.
+
+### Backend Server
+Backend servers are servers that handle the major communication and authentication logic in the network. For multi-server networks, this will be considered the proxy. Single servers, however, will be considered standalone servers (``single-server: true``).
+
+Backend servers store player data in a database, and **must** have keys put into ``keyinput.txt``.
+
+### Local Server
+Local servers are "child" servers of a proxy (``single-server: false``). These servers are responsible for forwarding authentication modals to the player and do not do any authentication logic locally.
+
+These servers require no database or keys, as local servers do not contact the GamerSafer api.
+
+### Authentication
+
+Many of the gui elements used in authentication are highly customizable. This can be found in the ``local.authentication-flow`` section of your Minecraft GSAuth configuration.
+
+The duration of how long verification lasts after a player disconnects can also be configured through the ``backend.authentication-save-timer`` config option, which is set in minutes. 
 
 ## Frequently Asked Questions
 
 **If I run a proxy network, do I need to install the GSAuth plugin on every server?**
 
-Not necessarily. The GSAuth plugin installed on your proxy will communicate with other installs of the GSAuth plugin and LuckPerms if you use a single LuckPerms database for all of your servers to run off of.
+Not necessarily. The GSAuth plugin installed on your proxy will communicate with other installs of the GSAuth plugin.
 
 When you install GSAuth on your network, you have three options:
 
