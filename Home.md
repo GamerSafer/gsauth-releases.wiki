@@ -6,93 +6,31 @@
 ## Dependencies
 
 - Java 16 or newer
-- Paper 1.18.2+
-- Velocity 1.18.2+
-- Bungeecord 1.18.2+
-- LuckPerms
-- MySQL / MariaDB
-- A open port to communicate with our API
-- _Optional:_ ProtocolLib for onboarding room holograms.
+- Paper 1.19.4+
+- Velocity 1.19.4+
+- Bungeecord 1.19.4+
+- _Optional:_ MySQL / MariaDB
 - _Optional:_ PlaceholderAPI for placeholders.
-- _Optional:_ Multiverse-Core to manage the onboarding room.
 
 ## Commands
 
-| Command                                                                                       | Description                                                 |
-|-----------------------------------------------------------------------------------------------|-------------------------------------------------------------|
-| /gsban (/ban)                                                                                 | Ban a player                                                |
-| /gsbanip (/banip, /ipban, /gsipban)                                                           | Ban a player based on their IP                              |
-| /gsbanlist (/banlist, /blist)                                                                 | Display the ban history of a player                         |
-| /gscheck                                                                                      | Display the ALTs of a player                                |
-| /gsdisable                                                                                    | Disable authentication checks                               |
-| /gsenable                                                                                     | Enable authentication checks                                |
-| /gsimport                                                                                     | Import punishments from another plugin (e.g.LiteBans)       |
-| /gskick (/kick)                                                                               | Kick a player from the server                               |
-| /gskicklist (/kicklist, /klist)                                                               | Display the kick history of a player                        |
-| /gslink                                                                                       | Link the minecraft account to GamerSafer                    |
-| /gsmute (/mute)                                                                               | Mute a player                                               |
-| /gsmutelist (/mutelist, /mlist)                                                               | Display the mute history of a player                        |
-| /gspreporthistory (/preporthistory, /playerhistory, /phistory, /phist, /preportlist, /prlist) | Display the punishment history of a player                  |
-| /gsreload                                                                                     | Reload the configuration files                              |
-| /gsreporthistory (/reporthistory, /history, /hist, /reportlist, /rlist)                       | Display the punishment history of a player                  |
-| /gsroom                                                                                       | Teleport a player to the onboarding room                    |
-| /gstempban (/tempban)                                                                         | Ban a player for a limited amount of time                   |
-| /gstempbanip (/tempbanip, /iptempban, /gsiptempban)                                           | Ban a player for a limited amount of time based on their IP |
-| /gstempmute (/tempmute)                                                                       | Mute a player for a limited amount of time                  |
-| /gsunban (/unban)                                                                             | Unban a player                                              |
-| /gsunbanip (/unbanip)                                                                         | Unban a player including IP based bans                      |
-| /gsunmute (/unmute)                                                                           | Unmute a player                                             |
-| /gsverify                                                                                     | Manually start the login process                            |
-| /gswarn (/warn)                                                                               | Warn a player                                               |
-| /gswarnlist (/warnlist, /wlist)                                                               | Display the warn history of a player                        |
+| Command                                                                                       | Description                                                             |
+|-----------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
+| /gslink                                                                                       | Link a minecraft account to GamerSafer, or require them to authenticate |
+| /gsunlink                                                                                     | Unlinks the player's GamerSafer account if linked                       |
+| /gsreload                                                                             | Reloads the plugin configuration                                        |
 
 ## Permissions
 
-| Permission                 | Description                                                                                                                                                                                 |
-|----------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| gsauth.ban.list            | Access to /gsbanlist                                                                                                                                                                        |
-| gsauth.ban.permanent       | Access to /gsban                                                                                                                                                                            |
-| gsauth.ban.temporary       | Access to /gstempban                                                                                                                                                                        |
-| gsauth.banip.permanent     | Access to /gsbanip                                                                                                                                                                          |
-| gsauth.banip.temporary     | Access to /gstempbanip                                                                                                                                                                      |
-| gsauth.check               | Access to /gscheck                                                                                                                                                                          |
-| gsauth.check.age           | Display age group and age confidence in /gscheck                                                                                                                                            |
-| gsauth.check.gsalts        | Display ALTs by guild member ID in /gscheck                                                                                                                                                 |
-| gsauth.check.ipalts        | Display ALTs by IP address in /gscheck                                                                                                                                                      |
-| gsauth.kick                | Access to /gskick                                                                                                                                                                           |
-| gsauth.kick.list           | Access to /gskicklist                                                                                                                                                                       |
-| gsauth.link                | Access to /gslink                                                                                                                                                                           |
-| gsauth.link.other          | Allow to target other players with /gslink                                                                                                                                                  |
-| gsauth.message.reminder    | Remind to authenticate with GamerSafer through a message                                                                                                                                    |
-| gsauth.message.success     | Notify via message when they successfully authenticate with GamerSafer                                                                                                                      |
-| gsauth.message.punishments | Notify via message when a player is punished                                                                                                                                                |
-| gsauth.mute.list           | Access to /gsmutelist                                                                                                                                                                       |
-| gsauth.mute.permanent      | Access to /gsmute                                                                                                                                                                           |
-| gsauth.mute.temporary      | Access to /gstempmute                                                                                                                                                                       |
-| gsauth.reload              | Access to /gsreload                                                                                                                                                                         |
-| gsauth.report.history      | Access to /gsreporthistory                                                                                                                                                                  |
-| gsauth.report.phistory     | Access to /gspreporthistory                                                                                                                                                                 |
-| gsauth.room                | Access to /gsroom                                                                                                                                                                           |
-| gsauth.room.other          | Allow to target other players wiht /gsroom                                                                                                                                                  |
-| gsauth.unban               | Access to /gsunban                                                                                                                                                                          |
-| gsauth.unbanip             | Access to /gsunbanip                                                                                                                                                                        |
-| gsauth.unmute              | Access to /gsunmute                                                                                                                                                                         |
-| gsauth.verifyplayer        | Access to /gsverify                                                                                                                                                                         |
-| gsauth.warn                | Access to /gswarn                                                                                                                                                                           |
-| gsauth.warn.list           | Access to /gswarnlist                                                                                                                                                                       |
-| gsauth.age.chat.bypass     | Bypass the age group chat restrictions specified in player-preferences.yml                                                                                                                  |
-| gamersafer.required.GROUP  | If a player has this permission they will be added to GROUP and all other groups are removed until the player successfully authenticates. A player can have multiple permissions like this. |
+| Permission          | Description                                                                                                         |
+|---------------------|---------------------------------------------------------------------------------------------------------------------|
+| gsauth.reload       | Access to /gsreload                                                                                                 |
+| gsauth.link         | Access to /gslink                                                                                                   |
+| gsauth.link.other   | Allow to target other players with /gslink                                                                          |
+| gsauth.verify       | If a player has this permission they will be required to authenticate/link their account when joining their server. |
 
 ## Configuration
 
-**Onboarding Room**
-
-When configuring book pages for the onboarding room's lectern stand, you may use `<br>` in your page string to represent
-a new line.
-
-Throughout the onboarding configuration, you will encounter location strings. Location strings are in the format
-of `X;Y;Z`, where `X`, `Y`, and `Z` are the desired coordinates. These may be integers (i.e. `1`) or decimal numbers (
-i.e. `2.25`).
 
 ## Frequently Asked Questions
 
@@ -110,16 +48,16 @@ The second option is commonly chosen since many networks have just a few Hub ser
 
 Make sure to set `single-server: false` in config.yml if you are installing the plugin on the proxy.
 
-**Will GamerSafer work on a reverse proxy?**
+**Will GSAuth work on a reverse proxy?**
 
-As long as the webhooks are generated properly, the configured port in config.yml is open to communicate with the GamerSafer API, and all other software requirements are met, a reverse-proxy setup should work fine.
+A reverse-proxy setup should work fine.
 
 **What information is sent over the API calls?**
 
 - Unique QR code payload with Guild ID attached so the GS app can invite the player to join
 - Success of player authentication and guild acceptance with the app
 - UUID during the guild invite process so we can match the generated QR code with the player
+- A response if the player has been authenticated/linked
 - guildMemberId of the player (generated after the guild invite is accepted - we don't send the actual username, but instead a unique ID specific to your Guild, so even if someone was able to see the list of guildMemberIds on your server they wouldn't know the GamerSafer profile it's connected to)
 - Our confidence level on whether they are a minor, teen, or adult - for example, if they say they are a minor but our AI believes they are not a minor. We do not send the actual age or other contact or personal data
 - In the future we'll send player gaming preferences that they can optionally set in our app which your server can use to tailor features and content for them
-- If you use our ban and punishment commands there would be additional info sent so we can prevent players using alts to ban evade
