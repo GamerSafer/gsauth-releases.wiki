@@ -52,6 +52,12 @@ This indicates the process of authenticating your already linked GamerSafer acco
 
 When completing the verification via the GamerSafer app, you must click on the *Click to Confirm* text to confirm your verification. 
 
+#### Configuring Authentication Modals
+
+Many of the gui elements used in authentication are highly customizable. 
+
+For information on how to configure these menus, see the [config guide](https://github.com/GamerSafer/gsauth-releases/wiki/Files#configyml).
+
 ## Frequently Asked Questions
 
 **If I run a proxy network, do I need to install the GSAuth plugin on every server?**
