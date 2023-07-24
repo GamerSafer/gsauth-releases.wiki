@@ -52,27 +52,6 @@ This indicates the process of authenticating your already linked GamerSafer acco
 
 When completing the verification via the GamerSafer app, you must click on the *Click to Confirm* text to confirm your verification. 
 
-## Configuration
-
-### Backend vs Local
-GSAuth is split into a ``backend`` vs ``local`` configuration section in your ``config.yml``.
-
-### Backend Server
-Backend servers are servers that handle the major communication and authentication logic in the network. For multi-server networks, this will be considered the proxy. Single servers, however, will be considered standalone servers (``single-server: true``).
-
-Backend servers store player data in a database, and **must** have keys put into ``keyinput.txt``.
-
-### Local Server
-Local servers are "child" servers of a proxy (``single-server: false``). These servers are responsible for forwarding authentication modals to the player and do not do any authentication logic locally.
-
-These servers require no database or keys, as local servers do not contact the GamerSafer api.
-
-### Authentication
-
-Many of the gui elements used in authentication are highly customizable. This can be found in the ``local.authentication-flow`` section of your Minecraft GSAuth configuration.
-
-The duration of how long verification lasts after a player disconnects can also be configured through the ``backend.authentication-save-timer`` config option, which is set in minutes. 
-
 ## Frequently Asked Questions
 
 **If I run a proxy network, do I need to install the GSAuth plugin on every server?**
