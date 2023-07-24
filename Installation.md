@@ -78,8 +78,6 @@ Copy and paste the API Key and Guild ID you received in the email that we sent t
 
 **4. Grant the Verification Permissions**
 
-![Screen-Shot-2021-09-02-at-2 54 52-AM-1284x742x0x0x1284x742x1637207883](https://user-images.githubusercontent.com/73274299/194617014-c5489570-3fa9-4d6d-94c6-447d1d93efd6.png)
-
 Now, using your preferred permission plugin, you must grant the ``gsauth.verify`` permission to all players/groups that you would like to require authentication for.
 
 > 📢 **Note:** You will want to make sure that this permission is synchronized between the proxy and servers for each player.
