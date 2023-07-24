@@ -1,21 +1,12 @@
-**YouTube Video Tutorial:**
-[![maxresdefault](https://user-images.githubusercontent.com/73274299/194625720-b446de6e-282e-46b3-ad1c-661c95a58231.jpg)](https://www.youtube.com/watch?v=0chQR0G-QqA)
-
-**MiniMessage Support**
-
-The GSAuth and GSBans plugins support MiniMessage formatting for chat messages, holograms, and punishments. Learn more about how to use this at [the MiniMessage docs](https://docs.adventure.kyori.net/minimessage#the-components).
-
 # Installation - Standalone Server
 
 > 🔑 **API Keys:** Within 24 hours after you sign up for the [GSAuth for Minecraft service](https://minecraft.gamersafer.com/pricing/), you will receive an email with your new API Key and Guild ID which you'll need in order to activate the plugin. If you have not received your Key within 24 hours, please [contact us](https://gamersafer.com/contact).
 
-**1. Install the GSAuth and LuckPerms Plugins**
+**1. Install GSAuth**
 
 ![Screen-Shot-2021-09-01-at-2 45 37-AM-2106x816x0x0x2106x816x1637208012](https://user-images.githubusercontent.com/73274299/194615088-c1d764c0-6992-4847-9bf5-96095032172a.png)
 
 After receiving your API Key and Guild ID from us within 24 hours of signup, you can download the GSAuth plugin from our **[Releases page](https://github.com/GamerSafer/gsauth-releases/releases)** and install it just as you would any other Spigot or Paper plugin. Start the server once to generate the required files that will be found in the GSAuth folder in your plugins directory.
-
-You can also install the LuckPerms plugin at this time if you have not already done so. **[Click here for a tutorial.](https://luckperms.net/wiki/Installation)**
 
 > ℹ️ **Note:** You may see several errors or notices in your server's console when you first install the plugin, but this tutorial will clear those up. With the files now generated in your plugins directory, you can stop the server again and move to the next steps.
 
@@ -34,75 +25,11 @@ Copy and paste the API Key and Guild ID you received in the email that we sent t
 
 > ℹ️ **Note:** After you restart the server, this file will be reset as if you hadn't added your key and ID yet. That's normal. The key and ID have been encoded and stored elsewhere as an extra layer of protection. If you are ever in need of resetting your API Key, please **[contact us](https://gamersafer.com/contact)** and we'll be happy to send you a new one.
 
-**3. Connect your MySQL Database**
+**3. Grant the Verification Permission**
 
-![Screenshot 2022-10-07 140143](https://user-images.githubusercontent.com/73274299/194621711-b648bb82-405a-4566-9162-54fb8ad92635.png)
+Now, using your preferred permission plugin, you must grant the ``gsauth.verify`` permission to all players/groups that you would like to require authentication for.
 
-*An example of the config.yml file where you'll add your MySQL database information*
-
-Locate and open the **config.yml** file in the GSAuth folder on your server. Search for the following lines:
-
-- **address: localhost:3306**
-- **database: database_name**
-- **user: mysqluser**
-- **password: mysqlpass**
-
-For "address:", change "localhost" to the IP address where your MySQL database is located. You can replace "3306" with the port that you are using for the database. The next line, "database", should be replaced with the name of an **existing** database that you previously created where you want to store your GamerSafer data.
-
-The other two lines, "user:" and "password:" are where you will type your MySQL database username and password so that the plugin can connect.
-
-> ℹ️ **Note:** If you are using a shared host, you may need to check their website for information on how to add a MySQL database to your server. After you restart the server, the plugin will attempt to generate tables in the database you set where all player UUIDs, guildMemberIDs, and usernames will be stored. The plugin will use this database to see if a member on your server has already joined the GamerSafer guild for your server.
-
-**4. Setup the Authentication Webhook Receiver on your Open Port**
-
-![Screen-Shot-2021-09-01-at-3 28 05-AM-1284x506x0x0x1284x506x1637207946](https://user-images.githubusercontent.com/73274299/194615645-15309bd7-6780-4383-ac67-32d59b40ecb6.png)
-
-*An example of the config.yml file where you'll change your authentication settings*
-
-In the same **config.yml** file in the GSAuth folder on your server, you will find the following lines:
-
-- **minutes-until-reauth-needed: 1**
-- **url: https://example.com:8001/**
-
-The first of those two lines, "minutes-until-reauth-needed:", allows you to set how long a player's authentication lasts before it expires. By default this is set to 1 minute, meaning that if the players log out and log back into the server in less than 1 minute, they will not need to reauthenticate with GamerSafer again. You can set this as high as you'd like, but the lower the number, the more secure.
-
-The second line, "url:", is where you want the plugin to generate a webserver for receiving the authentications from the GamerSafer service. When a player authenticates using our app, we will send a push notification to that webserver. You can change "https:" to "http:" if you are not using TLS, and the "example.com:8001" should be changed to the IP Address and open port you want the service to us
-
-> **Our plugin will attempt to generate this webserver for you automatically. If it is not able to do so, you will see an error in the console when you restart the server. [Contact us](https://gamersafer.com/contact) if you need support.**
-
-> ℹ️ **Note:** Two additional lines for the certificate and private-key allow you to setup the TLS if you'd prefer "https:" for your webserver. If you use a shared server host, they may have information on their website, or you may need to contact their support, for opening an additional port for you to use on your service. This is very similar to what is done for Dynmap, Plan, and other plugins.
-
-**5. Check the GamerSafer "Required" Settings**
-
-![Screen-Shot-2021-09-02-at-2 54 52-AM-1284x742x0x0x1284x742x1637207883](https://user-images.githubusercontent.com/73274299/194615850-241f1e8c-84cc-495a-9389-62f2df534673.png)
-
-*An example of the config.yml file where you'll set restrictions for non-authenticated staff members.*
-
-Once again, in the same **config.yml** file as the previous step, look for the "gamersafer-required:" and "not-authenticated:" lines. These are both used in unique ways for various Minecraft use-cases. We explain the difference between gamersafer-required and notauth in the LuckPerms page.
-
-[Setting Up LuckPerms Groups](https://www.notion.so/Setting-Up-LuckPerms-Groups-2c30c55e59e740aca6e774f0a98b3934)
-
-> 📢 **"gamersafer-required" group *replaces*** all other permissions and groups that a player is in. When they authenticate, all other perms and groups they had before are restored.
-> 📢 **"permissions-override" group is *added*** to all other permissions and groups that a player is in. When they authenticate, the "permissions-override" group is removed.
-
-**What does "gamersafer-required" mean?**
-
-"gamersafer-required:" are the settings that will apply **only to specific players that you choose.** In Step 6 we'll learn how to select those users who will be required to authenticate, but in this Step 5 we'll define some of the restrictions that you want all gamersafer-required players to have.
-
-Change these settings according to your desires, and when a player logs in who is required to authenticate with GamerSafer the options you enable here will be forced on their account until they authenticate. You can use this to completely stop those required users from chatting, running commands, block breaking, and more with these options. Once they authenticate with the GamerSafer app, those restrictions are lifted.
-
-**What does "permissions-override-group" mean?**
-
-The "not-authenticated:" section is used very differently from "gamersafer-required". To put it simply for now, **every player that logs in will automatically *be added* to this "not-authenticated > permissions-override-group"** until they authenticate. But it **does not** force the other "gamersafer-required" restrictions on them.
-
-**6. Setup Your gamersafer-required and notauth LuckPerms Groups**
-
-> ⚠️ **This section needs a bit more explanation than we are able to give on this page. See our other page, "Setting Up LuckPerms Groups" for all of the steps and differences between the different groups.**
-
-> 📢 **"gamersafer-required" group *replaces*** all other permissions and groups that a player is in. When they authenticate, all other perms and groups they had before are restored.
-> 📢 **"permissions-override" group is *added*** to all other permissions and groups that a player is in. When they authenticate, the "permissions-override" group is removed.
-
-**7. Restart Server and Use the GamerSafer App**
+**4. Restart Server and Use the GamerSafer App**
 
 You are now done! With all of these settings in place you can save LuckPerms and restart the server. 
 
@@ -149,75 +76,15 @@ Copy and paste the API Key and Guild ID you received in the email that we sent t
 
 > ℹ️ **Note:** After you restart the proxy, this file will be reset as if you hadn't added your key and ID yet. That's normal. The key and ID have been encoded and stored elsewhere as an extra layer of protection. If you are ever in need of resetting your API Key, please **[contact us](https://gamersafer.com/contact)** and we'll be happy to send you a new one.
 
-**4. Connect your MySQL Database**
-
-![Screenshot 2022-10-07 140143](https://user-images.githubusercontent.com/73274299/194621711-b648bb82-405a-4566-9162-54fb8ad92635.png)
-
-*An example of the config.yml file where you'll add your MySQL database information*
-
-Locate and open the **config.yml** file in the GSAuth folder on your server. Search for the following lines:
-
-- **address: localhost:3306**
-- **database: database_name**
-- **user: mysqluser**
-- **password: mysqlpass**
-
-For "address:", change "localhost" to the IP address where your MySQL database is located. You can replace "3306" with the port that you are using for the database. The next line, "database", should be replaced with the name of an **existing** database that you previously created where you want to store your GamerSafer data.
-
-The other two lines, "user:" and "password:" are where you will type your MySQL database username and password so that the plugin can connect.
-
-> ℹ️ **Note:** If you are using a shared host, you may need to check their website for information on how to add a MySQL database to your server. After you restart the proxy, the plugin will attempt to generate tables in the database you set where all player UUIDs, guildMemberIDs, and usernames will be stored. The plugin will use this database to see if a member on your server has already joined the GamerSafer guild for your network.
-
-**5. Setup the Authentication Webhook Receiver on your Open Port**
-
-![Screen-Shot-2021-09-01-at-3 28 05-AM-1284x506x0x0x1284x506x1637207946](https://user-images.githubusercontent.com/73274299/194616841-c9f1e695-3153-4b65-85bf-1110107e5ba5.png)
-
-*An example of the config.yml file where you'll change your authentication settings*
-
-In the same **config.yml** file in the GSAuth folder on your server, you will find the following lines:
-
-- **minutes-until-reauth-needed: 1**
-- **url: https://example.com:8001/**
-
-The first of those two lines, "minutes-until-reauth-needed:", allows you to set how long a player's authentication lasts before it expires. By default this is set to 1 minute, meaning that if the players log out and log back into the network in less than 1 minute, they will not need to reauthenticate with GamerSafer again. You can set this as high as you'd like, but the lower the number, the more secure.
-
-The second line, "url:", is where you want the plugin to generate a webserver for receiving the authentications from the GamerSafer service. When a player authenticates using our app, we will send a push notification to that webserver. You can change "https:" to "http:" if you are not using TLS, and the "[example.com:8001](http://example.com:8001/)" should be changed to the IP Address and open port you want the service to us
-
-> **Our plugin will attempt to generate this webserver for you automatically. If it is not able to do so, you will see an error in the console when you restart the server. [Contact us](https://gamersafer.com/contact) if you need support.**
-
-> ℹ️ **Note:** Two additional lines for the certificate and private-key allow you to setup the TLS if you'd prefer "https:" for your webserver. If you use a shared server host, they may have information on their website, or you may need to contact their support, for opening an additional port for you to use on your service. This is very similar to what is done for Dynmap, Plan, and other plugins.
-
-**6. Check the GamerSafer "Required" Settings**
+**4. Grant the Verification Permissions**
 
 ![Screen-Shot-2021-09-02-at-2 54 52-AM-1284x742x0x0x1284x742x1637207883](https://user-images.githubusercontent.com/73274299/194617014-c5489570-3fa9-4d6d-94c6-447d1d93efd6.png)
 
-*An example of the config.yml file where you'll set restrictions for non-authenticated staff members.*
+Now, using your preferred permission plugin, you must grant the ``gsauth.verify`` permission to all players/groups that you would like to require authentication for.
 
-Once again, in the same **config.yml** file as the previous step, look for the "gamersafer-required:" and "not-authenticated:" lines. These are both used in unique ways for various Minecraft use-cases. We explain the difference between gamersafer-required and notauth in the LuckPerms page.
+> 📢 **Note:** You will want to make sure that this permission is synchronized between the proxy and servers for each player.
 
-[Setting Up LuckPerms Groups](https://www.notion.so/Setting-Up-LuckPerms-Groups-2c30c55e59e740aca6e774f0a98b3934)
-
-> 📢 **"gamersafer-required" group *replaces*** all other permissions and groups that a player is in. When they authenticate, all other perms and groups they had before are restored.
-> 📢 **"permissions-override" group is *added*** to all other permissions and groups that a player is in. When they authenticate, the "permissions-override" group is removed.
-
-**What does "gamersafer-required" mean?**
-
-"gamersafer-required:" are the settings that will apply **only to specific players that you choose.** In Step 7 we'll learn how to select those users who will be required to authenticate, but in this Step 6 we'll define some of the restrictions that you want all gamersafer-required players to have.
-
-Change these settings according to your desires, and when a player logs in who is required to authenticate with GamerSafer the options you enable here will be forced on their account until they authenticate. You can use this to completely stop those required users from chatting, running commands, block breaking, and more with these options. Once they authenticate with the GamerSafer app, those restrictions are lifted.
-
-**What does "permissions-override-group" mean?**
-
-The "not-authenticated:" section is used very differently from "gamersafer-required". To put it simply for now, **every player that logs in will automatically *be added* to this "not-authenticated > permissions-override-group"** until they authenticate. But it **does not** force the other "gamersafer-required" restrictions on them.
-
-**7. Setup Your gamersafer-required and notauth LuckPerms Groups**
-
-> ⚠️ **This section needs a bit more explanation than we are able to give on this page. See our other page, "Setting Up LuckPerms Groups" for all of the steps and differences between the different groups.**
-
-> 📢 **"gamersafer-required" group *replaces*** all other permissions and groups that a player is in. When they authenticate, all other perms and groups they had before are restored.
-> 📢 **"permissions-override" group is *added*** to all other permissions and groups that a player is in. When they authenticate, the "permissions-override" group is removed.
-
-**8. Restart Network and Use the GamerSafer App**
+**5. Restart Network and Use the GamerSafer App**
 
 You are now done! With all of these settings in place you can save LuckPerms and restart the proxy. 
 
