@@ -84,7 +84,7 @@ A reverse-proxy setup should work fine.
 **What information does GamerSafer receive and store when I create my profile in the app?**
 
 - For more detailed information, you can view our [Privacy Policy](https://gamersafer.com/privacy-policy/) or contact us
-- Our app is installed by many gamers from all around the world with many different kinds of devices. In order to support those devices, especially older smartphones, our app sends some additional information such as selfie image, network info, and device model to help us properly process the authentication and verification requests. Verification selfies are not stored on any dedicated GamerSafer servers without expressed consent from the user for support purposes in compliance with global privacy laws and and data minimization best practices.
+- Our app is installed by many gamers from all around the world with many different kinds of devices. In order to support those devices, especially older smartphones, our app sends some additional information such as selfie image, network connectivity info, IP addresses, and device model to help us properly process the authentication and verification requests. This is important for older devices to be able to use our service and allow the players to be checked against fraudulent, impersonation, or scam activities with strong confidence. Verification selfies are not stored on any dedicated GamerSafer servers without expressed consent from the user for support purposes on an individual basis in compliance with global privacy laws and and data minimization best practices.
 
 **What information is sent over the API calls from the server to GamerSafer?**
 
