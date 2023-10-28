@@ -3,12 +3,14 @@
 * **[Contact Us](mailto:support@gamersafer.com)**
 * **[Submit an Issue/Bug Report](https://github.com/GamerSafer/gsauth-releases/issues)**
 
-## Dependencies
+## Dependencies and Requirements
 
 - Java 16 or newer
-- Paper 1.19.4+
-- Velocity 1.19.4+
-- Bungeecord 1.19.4+
+- A permission plugin of some kind (LuckPerms, UltraPermissions, etc...)
+- One of the following:
+  - Paper 1.19.4+
+  - Velocity 1.19.4+
+  - Bungeecord 1.19.4+
 - _Optional:_ MySQL / MariaDB
 - _Optional:_ PlaceholderAPI for placeholders.
 
@@ -16,9 +18,10 @@
 
 | Command                                                                                       | Description                                                             |
 |-----------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
-| /gslink                                                                                       | Link a minecraft account to GamerSafer, or require them to authenticate |
-| /gsunlink                                                                                     | Unlinks the player's GamerSafer account if linked                       |
-| /gsreload                                                                             | Reloads the plugin configuration                                        |
+| `/gslink` or `/2fa`                                                               | Link a Minecraft account to GamerSafer, or require them to authenticate |
+| `/gsunlink`                                                         | Unlinks the player's GamerSafer account if linked                       |
+| `/gslink <playername>` or `/2fa <playername>`                                                | Link another player's Minecraft account to GamerSafer, or require them to authenticate |
+| `/gsreload`                                                                             | Reloads the plugin configuration                                        |
 
 *Note: Other commands registered by GSAuth are used for verification purposes only.*
 ## Permissions
@@ -26,13 +29,13 @@
 | Permission          | Description                                                                                                         |
 |---------------------|---------------------------------------------------------------------------------------------------------------------|
 | gsauth.reload       | Access to /gsreload                                                                                                 |
-| gsauth.link         | Access to /gslink                                                                                                   |
-| gsauth.link.other   | Allow to target other players with /gslink                                                                          |
-| gsauth.verify       | If a player has this permission they will be required to authenticate/link their account when joining their server. |
+| gsauth.verify        | Access to /gslink  or `/2fa`                                                                                                 |
+| gsauth.verify.other   | Allow to target other players with `/gslink <playername>` or `/2fa <playername>`                                                                         |
+| gsauth.verify.required       | If a player has this permission they will be required to authenticate/link their account when joining their server. |
 
 ## Authentication Processes
 
-When a player is given the ``gsauth.verify`` permission, they will be required to complete authentication before being able to do certain things on your server. This can be configured in the ``verification-state-permissions`` sections in your ``config.yml`` in both your proxy and standalone server.
+When a player is given the ``gsauth.verify.required`` permission, they will be required to complete authentication before being able to do certain things on your server. This can be configured in the ``when-player-is-not-verified:`` sections in your ``config.yml`` in both your proxy and standalone server.
 
 ### Account Linking
 This indicates the process of linking your Minecraft account with your GamerSafer account. This is done by first scanning a QR code in the app, which is presented from an in-game menu.
