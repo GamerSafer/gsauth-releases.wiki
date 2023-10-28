@@ -81,11 +81,6 @@ Make sure to set `single-server: false` in config.yml if you are installing the 
 
 A reverse-proxy setup should work fine.
 
-**What information does GamerSafer receive and store when I create my profile in the app?**
-
-- For more detailed information, you can view our [Privacy Policy](https://gamersafer.com/privacy-policy/) or contact us
-- Our app is installed by many gamers from all around the world with many different kinds of devices. In order to support those devices, especially older smartphones, our app sends some additional information such as selfie image, network connectivity info, IP addresses, and device model to help us properly process the authentication and verification requests. This is important for older devices to be able to use our service and allow the players to be checked against fraudulent, impersonation, or scam activities with strong confidence. Verification selfies are not stored on any dedicated GamerSafer servers without expressed consent from the user for support purposes on an individual basis in compliance with global privacy laws and and data minimization best practices.
-
 **What information is sent over the API calls from the server to GamerSafer?**
 
 - No chat logs or gameplay interactions outside of the account linking process are sent to GamerSafer
@@ -102,3 +97,8 @@ A reverse-proxy setup should work fine.
 - guildMemberId of the player (generated after the guild invite is accepted - we don't send the actual username, but instead a unique ID specific to your Guild, so even if someone was able to see the list of guildMemberIds on your server they wouldn't know the GamerSafer profile it's connected to)
 - Our confidence level on whether they are a minor, teen, or adult - for example, if they say they are a minor but our AI believes they are not a minor. We do not send the actual age or other contact or personal data
 - In the future we'll send player gaming preferences that they can optionally set in our app which your server can use to tailor features and content for them
+
+**What information does GamerSafer receive and store when I create my profile in the app?**
+
+- For more detailed information, you can view our [Privacy Policy](https://gamersafer.com/privacy-policy/) or [contact us](https://gamersafer.com/contact/)
+- Our app is installed by many gamers from all around the world with many different kinds of devices. In order to support those devices, especially older smartphones, our app sends some additional information such as selfie image, network connectivity info, IP addresses, and device model to help us properly process the authentication and verification requests. This is important for older devices to be able to use our service and allow the players to be checked against fraudulent, impersonation, or scam activities with strong confidence. Verification selfies are not stored on any dedicated GamerSafer servers without expressed consent from the user for support purposes on an individual basis in compliance with global privacy laws and and data minimization best practices.
