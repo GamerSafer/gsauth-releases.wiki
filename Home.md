@@ -81,8 +81,20 @@ Make sure to set `single-server: false` in config.yml if you are installing the 
 
 A reverse-proxy setup should work fine.
 
+**What information does GamerSafer receive and store when I create my profile in the app?**
+
+- For more detailed information, you can view our [Privacy Policy](https://gamersafer.com/privacy-policy/) or contact us
+- Our app is installed by many gamers from all around the world with many different kinds of devices. In order to support those devices, especially older smartphones, our app sends some additional information such as selfie image, network info, and device model to help us properly process the authentication and verification requests. Verification selfies are not stored on any dedicated GamerSafer servers without expressed consent from the user for support purposes in compliance with global privacy laws and and data minimization best practices.
+
+**What information is sent over the API calls from the server to GamerSafer?**
+
+- No chat logs or gameplay interactions outside of the account linking process are sent to GamerSafer
+- UUID and username of the Minecraft account to validate and link to the player's GamerSafer profile
+- Timestamp of when the authentication and verification requests occur
+
 **What information is sent over the API calls back to the server?**
 
+- No Personal Identifiable Information (PII) is sent back to the Minecraft server
 - Unique QR code payload with Guild ID attached so the GS app can invite the player to join
 - Success of player authentication and guild acceptance with the app
 - UUID during the guild invite process so we can match the generated QR code with the player
