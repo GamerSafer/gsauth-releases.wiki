@@ -27,7 +27,7 @@ Copy and paste the API Key and Guild ID you received in the email that we sent t
 
 **3. Grant the Verification Permission**
 
-Now, using your preferred permission plugin, you must grant the ``gsauth.verify`` permission to all players/groups that you would like to require authentication for.
+Now, using your preferred permission plugin, you must grant the ``gsauth.verify.required`` permission to all players/groups that you would like to require authentication for.
 
 **4. Restart Server and Use the GamerSafer App**
 
@@ -63,14 +63,14 @@ With the GSAuth plugin setup on the network, you will also need to install the p
 
 **3. Back on the Proxy - Input your API Key and Guild ID**
 
-![Screen-Shot-2021-09-01-at-3 02 58-AM-2106x296x0x0x2106x296x1637207992](https://user-images.githubusercontent.com/73274299/194616638-9affb925-d540-46ca-b830-8d9e6e695317.png)
+<img width="457" alt="Screenshot 2023-10-28 at 5 10 54 PM" src="https://github.com/GamerSafer/gsauth-releases/assets/73274299/189219d1-7a99-40f6-a18b-6726a2d49253">
 
 *An example of the keyinput.txt file where you'll paste your API Key and Guild ID*
 
 Locate and open the **keyinput.txt** file in the GSAuth folder on your proxy. You will see the two following lines:
 
-- **api-key=YOUR_API_KEY_HERE**
 - **guild-id=YOUR_GUILD_ID_HERE**
+- **api-key=YOUR_API_KEY_HERE**
 
 Copy and paste the API Key and Guild ID you received in the email that we sent to you after you signed up for the service, as shown in the screenshot above. Replace "YOUR_API_KEY_HERE" and "YOUR_GUILD_ID_HERE" with the appropriate keys. Then save and close the file.
 
@@ -78,7 +78,7 @@ Copy and paste the API Key and Guild ID you received in the email that we sent t
 
 **4. Grant the Verification Permissions**
 
-Now, using your preferred permission plugin, you must grant the ``gsauth.verify`` permission to all players/groups that you would like to require authentication for.
+Now, using your preferred permission plugin, you must grant the ``gsauth.verify.required`` permission to all players/groups that you would like to require authentication for.
 
 > 📢 **Note:** You will want to make sure that this permission is synchronized between the proxy and servers for each player.
 
