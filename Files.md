@@ -19,6 +19,47 @@ Local servers are "child" servers of a proxy (``single-server: false``). These s
 
 These servers require no database or keys, as local servers do not contact the GamerSafer API.
 
+
+## config.yml
+*Note: Some sections may not be present depending on your server configuration (single-server: true/false).*
+
+```yaml
+authentication-flow:
+   authentication-book:
+      has-exit-button: true
+   invite-menu:
+      has-exit-option: true
+      has-bossbar: true
+single-server: true
+auto-deop: true
+verbose-logging: true
+when-player-is-not-verified:
+   allow-commands: false
+   command-allowlist:
+   - gslink
+   - gsverify
+   - warp
+   - rtp
+   allow-chat: false
+   allow-movement: true
+   allow-block-place: false
+   allow-block-break: false
+   allow-interact: false
+   allow-interact-entity: false
+   allow-item-pickup-and-drop: false
+   is-invincible: true
+   allow-inventory-click: true
+authentication-save-timer: 1
+prompt-verification-on-login: false
+database:
+   type: SqlLite
+   database: gsauth
+   mysql-configuration:
+      address: localhost:3306
+      user: mysqluser
+      password: mysqlpass
+```
+
 ## messages.yml
 *Note: Some sections may not be present depending on your server configuration (single-server: true/false).*
 
@@ -151,52 +192,13 @@ commands:
 snip-playername: player name
 ```
 
-## config.yml
-*Note: Some sections may not be present depending on your server configuration (single-server: true/false).*
-
-```yaml
-authentication-flow:
-   authentication-book:
-      has-exit-button: true
-   invite-menu:
-      has-exit-option: true
-      has-bossbar: true
-single-server: true
-auto-deop: true
-verbose-logging: true
-when-player-is-not-verified:
-   allow-commands: false
-   command-allowlist:
-   - gslink
-   - gsverify
-   - warp
-   - rtp
-   allow-chat: false
-   allow-movement: true
-   allow-block-place: false
-   allow-block-break: false
-   allow-interact: false
-   allow-interact-entity: false
-   allow-item-pickup-and-drop: false
-   is-invincible: true
-   allow-inventory-click: true
-authentication-save-timer: 1
-prompt-verification-on-login: false
-database:
-   type: SqlLite
-   database: gsauth
-   mysql-configuration:
-      address: localhost:3306
-      user: mysqluser
-      password: mysqlpass
-```
-
 ## keyinput.txt
 **Note: This is NOT required on local servers.** (`single-server: false`)
 
 Input your API Key and Guild ID
 
 <img width="419" alt="Screenshot 2023-10-28 at 5 09 05 PM" src="https://github.com/GamerSafer/gsauth-releases/assets/73274299/0208a1db-e23b-4258-820b-e83d41b0badb">
+
 *An example of the keyinput.txt file where you'll paste your API Key and Guild ID*
 
 Locate and open the **keyinput.txt** file in the GSAuth folder on your server. You will see the two following lines:
