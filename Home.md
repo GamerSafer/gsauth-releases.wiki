@@ -83,7 +83,7 @@ A reverse-proxy setup should work fine.
 
 **What information is sent over the API calls from the server to GamerSafer?**
 
-- No chat logs or gameplay interactions outside of the account linking process are sent to GamerSafer
+- No chat logs or gameplay interactions outside of the account linking process are sent to GamerSafer via the GSAuth for Minecraft plugin
 - UUID and username of the Minecraft account to validate and link to the player's GamerSafer profile
 - Timestamp of when the authentication and verification requests occur
 
