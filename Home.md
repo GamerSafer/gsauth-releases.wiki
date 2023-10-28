@@ -81,12 +81,12 @@ Make sure to set `single-server: false` in config.yml if you are installing the 
 
 A reverse-proxy setup should work fine.
 
-**What information is sent over the API calls?**
+**What information is sent over the API calls back to the server?**
 
 - Unique QR code payload with Guild ID attached so the GS app can invite the player to join
 - Success of player authentication and guild acceptance with the app
 - UUID during the guild invite process so we can match the generated QR code with the player
-- A response if the player has been authenticated/linked
+- A success or fail response if the player has been authenticated/linked
 - guildMemberId of the player (generated after the guild invite is accepted - we don't send the actual username, but instead a unique ID specific to your Guild, so even if someone was able to see the list of guildMemberIds on your server they wouldn't know the GamerSafer profile it's connected to)
 - Our confidence level on whether they are a minor, teen, or adult - for example, if they say they are a minor but our AI believes they are not a minor. We do not send the actual age or other contact or personal data
 - In the future we'll send player gaming preferences that they can optionally set in our app which your server can use to tailor features and content for them
