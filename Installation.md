@@ -12,14 +12,14 @@ After receiving your API Key and Guild ID from us within 24 hours of signup, you
 
 **2. Input your API Key and Guild ID**
 
-![Screen-Shot-2021-09-01-at-3 02 58-AM-2106x296x0x0x2106x296x1637207992](https://user-images.githubusercontent.com/73274299/194615486-95a6120b-d58e-4c83-baf0-d25faeb1e575.png)
+<img width="457" alt="Screenshot 2023-10-28 at 5 10 54 PM" src="https://github.com/GamerSafer/gsauth-releases/assets/73274299/189219d1-7a99-40f6-a18b-6726a2d49253">
 
 *An example of the keyinput.txt file where you'll paste your API Key and Guild ID*
 
 Locate and open the **keyinput.txt** file in the GSAuth folder on your server. You will see the two following lines:
 
-- **api-key=YOUR_API_KEY_HERE**
 - **guild-id=YOUR_GUILD_ID_HERE**
+- **api-key=YOUR_API_KEY_HERE**
 
 Copy and paste the API Key and Guild ID you received in the email that we sent to you after you signed up for the service, as shown in the screenshot above. Replace "YOUR_API_KEY_HERE" and "YOUR_GUILD_ID_HERE" with the appropriate keys. Then save and close the file.
 
