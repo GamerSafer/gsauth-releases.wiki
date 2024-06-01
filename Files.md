@@ -58,6 +58,10 @@ database:
       address: localhost:3306
       user: mysqluser
       password: mysqlpass
+reverification:
+   commands-to-check-verification:
+   - op
+   - deop
 ```
 
 ## messages.yml
