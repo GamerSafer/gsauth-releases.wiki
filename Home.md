@@ -5,7 +5,7 @@
 
 ## Dependencies and Requirements
 
-- Java 16 or newer
+- Java 17 or newer
 - A permission plugin of some kind (LuckPerms, UltraPermissions, etc...)
 - One of the following:
   - Paper 1.19.4+
