@@ -38,11 +38,13 @@
 When a player is given the ``gsauth.verify.required`` permission, they will be required to complete authentication before being able to do certain things on your server. This can be configured in the ``when-player-is-not-verified:`` sections in your ``config.yml`` in both your proxy and standalone server.
 
 ### Account Linking
-This indicates the process of linking your Minecraft account with your GamerSafer account. This is done by first scanning a QR code in the app, which is presented from an in-game menu.
+This indicates the process of linking your Minecraft account with your GamerSafer account. This is done by first scanning a QR code in the app, which is presented from an in-game menu. You will first be presented with a confirmation.
+
+<img src="https://github.com/user-attachments/assets/696403cc-b84d-465e-a422-87518fead491" width="400" />
 
 <img src="https://github.com/GamerSafer/gsauth-releases/assets/23108066/00f1e5de-57bb-4c79-8e25-aa2454d078c1" width="400" />
 
-*Example linking menu*
+*Example linking menu process*
 
 Once you have completed the scanning, by **clicking** on the Emerald Block GSAuth will confirm your authentication.
 
