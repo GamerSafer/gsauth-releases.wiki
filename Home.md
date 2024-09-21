@@ -19,7 +19,7 @@
 | Command                                                                                       | Description                                                             |
 |-----------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
 | `/gslink` or `/2fa`                                                               | Link a Minecraft account to GamerSafer, or require them to authenticate |
-| `/gsunlink`                                                         | Unlinks the player's GamerSafer account if linked                       |
+| `/gsunlink`                                                         | Unlinks the player's GamerSafer account if linked (console only)                  |
 | `/gslink <playername>` or `/2fa <playername>`                                                | Link another player's Minecraft account to GamerSafer, or require them to authenticate |
 | `/gsreload`                                                                             | Reloads the plugin configuration                                        |
 
