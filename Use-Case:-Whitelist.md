@@ -56,6 +56,10 @@ Look for `gsauth.verify.required` in the group’s permission list.
 ---
 
 ## 3. Configure the `config.yml` (when-player-is-not-verified)
+These settings allow you to configure the player's access level to your server before they authenticate.
+Your goal is to provide a base-level experience that allows them to authenticate but does not allow the player to interact with the server
+in most ways.
+
 Open the `config.yml` (in your **GamerSafer**  plugin folder). You should see a section called `when-player-is-not-verified:` that looks something like this:
 
 ```yaml
@@ -105,9 +109,6 @@ Feel free to set these to `true` or `false` based on how strict you want to be w
  
 - **`authentication-save-timer: 1`** 
 Determines how many **minutes**  the player remains authenticated after logging out. If they don’t come back within this time, they’ll need to re-verify with GamerSafer.
-
-These settings allow you to configure the level of access the player has to your server before they authenticate.
-
 
 ---
 
