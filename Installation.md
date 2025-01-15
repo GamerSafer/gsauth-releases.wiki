@@ -6,7 +6,7 @@
 
 ![Screen-Shot-2021-09-01-at-2 45 37-AM-2106x816x0x0x2106x816x1637208012](https://user-images.githubusercontent.com/73274299/194615088-c1d764c0-6992-4847-9bf5-96095032172a.png)
 
-After receiving your API Key and Guild ID from us within 24 hours of signup, you can download the GSAuth plugin from our **[Releases page](https://github.com/GamerSafer/gsauth-releases/releases)** and install it just as you would any other Spigot or Paper plugin. Start the server once to generate the required files that will be found in the GSAuth folder in your plugins directory.
+After receiving your API Key and Guild ID from us within 24 hours of signup, you can download the GSAuth plugin from our **[Releases page](https://github.com/GamerSafer/gsauth-releases/releases)** and install it just as you would any other Paper plugin. Start the server once to generate the required files that will be found in the GSAuth folder in your plugins directory.
 
 > ℹ️ **Note:** You may see several errors or notices in your server's console when you first install the plugin, but this tutorial will clear those up. With the files now generated in your plugins directory, you can stop the server again and move to the next steps.
 
