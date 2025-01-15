@@ -4,15 +4,15 @@
 
 **1. Install GSAuth**
 
-![Screen-Shot-2021-09-01-at-2 45 37-AM-2106x816x0x0x2106x816x1637208012](https://user-images.githubusercontent.com/73274299/194615088-c1d764c0-6992-4847-9bf5-96095032172a.png)
-
 After receiving your API Key and Guild ID from us within 24 hours of signup, you can download the GSAuth plugin from our **[Releases page](https://github.com/GamerSafer/gsauth-releases/releases)** and install it just as you would any other Paper plugin. Start the server once to generate the required files that will be found in the GSAuth folder in your plugins directory.
+<img width="900" alt="Screenshot 2025-01-14 at 11 42 18 PM" src="https://github.com/user-attachments/assets/fe247b41-f326-4ab4-8c82-f36025adc149" />
 
-> ℹ️ **Note:** You may see several errors or notices in your server's console when you first install the plugin, but this tutorial will clear those up. With the files now generated in your plugins directory, you can stop the server again and move to the next steps.
+> [!NOTE]
+> You may see several errors or notices in your server's console when you first install the plugin, but this tutorial will clear those up. With the files now generated in your plugins directory, you can stop the server again and move to the next steps.
 
 **2. Input your API Key and Guild ID**
 
-<img width="457" alt="Screenshot 2023-10-28 at 5 10 54 PM" src="https://github.com/GamerSafer/gsauth-releases/assets/73274299/189219d1-7a99-40f6-a18b-6726a2d49253">
+<img width="920" alt="Screenshot 2025-01-14 at 11 42 52 PM" src="https://github.com/user-attachments/assets/87a1c30f-f225-40ec-b0f4-3723509b6a57" />
 
 *An example of the keyinput.txt file where you'll paste your API Key and Guild ID*
 
@@ -23,7 +23,8 @@ Locate and open the **keyinput.txt** file in the GSAuth folder on your server. Y
 
 Copy and paste the API Key and Guild ID you received in the email that we sent to you after you signed up for the service, as shown in the screenshot above. Replace "YOUR_API_KEY_HERE" and "YOUR_GUILD_ID_HERE" with the appropriate keys. Then save and close the file.
 
-> ℹ️ **Note:** After you restart the server, this file will be reset as if you hadn't added your key and ID yet. That's normal. The key and ID have been encoded and stored elsewhere as an extra layer of protection. If you are ever in need of resetting your API Key, please **[contact us](https://gamersafer.com/contact)** and we'll be happy to send you a new one.
+> [!NOTE]
+> After you restart the server, this file will be reset as if you hadn't added your key and ID yet. That's normal. The key and ID have been encoded and stored elsewhere as an extra layer of protection. If you are ever in need of resetting your API Key, please **[contact us](https://gamersafer.com/contact)** and we'll be happy to send you a new one
 
 **3. Grant the Verification Permission**
 
@@ -41,19 +42,21 @@ When they scan that QR code to accept the invite, their GamerSafer profile will 
 
 # Installation - Proxy Network
 
-> 📢 **IMPORTANT:** Installing GamerSafer on a Velocity, Bungee, or Waterfall proxy network is very similar to installing on a single server, with a few exceptions. By following the tutorial on this page, when a player authenticates while on a network, they do not need to reauthenticate each time they move from one server to another on that same network.
+> [!IMPORTANT]
+> Installing GamerSafer on a Velocity, Bungee, or Waterfall proxy network is very similar to installing on a single server, with a few exceptions. By following the tutorial on this page, when a player authenticates while on a network, they do not need to reauthenticate each time they move from one server to another on that same network.
 
 [Installation - Single Server](https://github.com/GamerSafer/gsauth-releases/wiki/Installation#installation---single-standalone-server)
 
 **1. Install GSAuth and LuckPerms Plugins ON THE PROXY**
 
-![Screen-Shot-2021-09-01-at-2 45 37-AM-2106x816x0x0x2106x816x1637208012](https://user-images.githubusercontent.com/73274299/194616530-a12e90f7-d997-45ec-9d6d-871e48f60600.png)
-
 After receiving your API Key and Guild ID from us within 24 hours of signup, you can download the GSAuth plugin from our **[Releases page](https://github.com/GamerSafer/gsauth-releases/releases)**, and install it just as you would any other Velocity or Waterfall plugin. Start the proxy once to generate the required files that will be found in the GSAuth folder in your plugins directory.
+
+<img width="900" alt="Screenshot 2025-01-14 at 11 42 18 PM" src="https://github.com/user-attachments/assets/fe247b41-f326-4ab4-8c82-f36025adc149" />
 
 You can also install the LuckPerms plugin at this time if you have not already done so. **[Click here for a tutorial.](https://luckperms.net/wiki/Installation)**
 
-> ℹ️ **Note:** You may see several errors or notices in your proxy's console when you first install the plugin, but this tutorial will clear those up. With the files now generated in your plugins directory, you can stop the proxy again and move to the next steps.
+> [!NOTE]
+> You may see several errors or notices in your proxy's console when you first install the plugin, but this tutorial will clear those up. With the files now generated in your plugins directory, you can stop the proxy again and move to the next steps.
 
 **2. Install GSAuth Plugin ON THE SERVERS**
 
@@ -63,7 +66,7 @@ With the GSAuth plugin setup on the network, you will also need to install the p
 
 **3. Back on the Proxy - Input your API Key and Guild ID**
 
-<img width="457" alt="Screenshot 2023-10-28 at 5 10 54 PM" src="https://github.com/GamerSafer/gsauth-releases/assets/73274299/189219d1-7a99-40f6-a18b-6726a2d49253">
+<img width="920" alt="Screenshot 2025-01-14 at 11 42 52 PM" src="https://github.com/user-attachments/assets/87a1c30f-f225-40ec-b0f4-3723509b6a57" />
 
 *An example of the keyinput.txt file where you'll paste your API Key and Guild ID*
 
@@ -74,13 +77,15 @@ Locate and open the **keyinput.txt** file in the GSAuth folder on your proxy. Yo
 
 Copy and paste the API Key and Guild ID you received in the email that we sent to you after you signed up for the service, as shown in the screenshot above. Replace "YOUR_API_KEY_HERE" and "YOUR_GUILD_ID_HERE" with the appropriate keys. Then save and close the file.
 
-> ℹ️ **Note:** After you restart the proxy, this file will be reset as if you hadn't added your key and ID yet. That's normal. The key and ID have been encoded and stored elsewhere as an extra layer of protection. If you are ever in need of resetting your API Key, please **[contact us](https://gamersafer.com/contact)** and we'll be happy to send you a new one.
+> [!NOTE]
+> After you restart the proxy, this file will be reset as if you hadn't added your key and ID yet. That's normal. The key and ID have been encoded and stored elsewhere as an extra layer of protection. If you are ever in need of resetting your API Key, please **[contact us](https://gamersafer.com/contact)** and we'll be happy to send you a new one.
 
 **4. Grant the Verification Permissions**
 
 Now, using your preferred permission plugin, you must grant the ``gsauth.verify.required`` permission to all players/groups that you would like to require authentication for.
 
-> 📢 **Note:** You will want to make sure that this permission is synchronized between the proxy and servers for each player.
+> [!NOTE]
+> You will want to make sure that this permission is synchronized between the proxy and servers for each player.
 
 **5. Restart Network and Use the GamerSafer App**
 
