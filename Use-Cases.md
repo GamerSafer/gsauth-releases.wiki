@@ -35,14 +35,3 @@ You can set a player who was previously banned to require authentication for a t
 
 If someone has been banned by a trusted GamerSafer server for cheating or hacking, you can automatically block them from joining your competitive events and trying to gain an unfair advantage over other players.
 
-## Punishments and Bans
-
-The GSAuth plugin comes with all the ban, mute, kick, and warn features you need to enforce your rules with consistency and efficiency.
-
-All punishment commands include additional parameters:
-
-- <playername> is the player that will receive the punishment
-- <category> is one of the 37 predefined categories of behaviors ([list here](https://minecraft.gamersafer.com/2021/06/28/disruptive-behavior-report-categories-explained/))
-- [-t] optional tag for temp mutes and bans. Formatted as "-t 7d1h" for 7 days + 1 hour
-- [-c] optional tag if a child was involved in the incident, as this can help determine the severity of the offense and the outcome of a punishment appeal
-- <reason> is the text description of the context of the punishment or report
