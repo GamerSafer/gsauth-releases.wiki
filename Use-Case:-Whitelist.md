@@ -125,8 +125,7 @@ Then start the server again.
  
 2. **Log in as any player**  (or ask friends to do so): 
 * Because they’re automatically in the `default` group (or whichever group you set), they’ll now have `gsauth.verify.required`.
-* If they are **not yet authenticated** , they’ll be subject to the `when-player-is-not-verified` restrictions (no commands, no chat, etc., if set to `false`).
-8 Once they **authenticate**  with the **GamerSafer**  app, the server receives a success message, and all restrictions are lifted.
+* If they are **not yet authenticated** , they’ll be subject to the `when-player-is-not-verified` restrictions (no commands, no chat, etc., if set to `false`). Once they **authenticate**  with the **GamerSafer**  app, the server receives a success message, and all restrictions are lifted.
 ---
 ## That’s It! 
 By following these steps, you’ve **required all players**  to be verified with GamerSafer. This ensures a high level of security—no bots, spammers, or known hackers will slip through. Your server remains a safe  place for everyone to enjoy!
