@@ -1,20 +1,11 @@
 The GSAuth plugin can be used for a number of Minecraft Server Management needs, including:
 
-* [Staff 2FA](#staff-2fa)
 * [Staff Applications](#staff-applications)
 * [Automatic Whitelisting](#automatic-whitelisting)
 * [Smooth Ban Appeals and Player Accountability](#easier-ban-appeals)
 * [Preventing Alt Abuse](#prevent-alt-abuse-and-ban-evasion)
 * [Punishments and Bans](#punishments-and-bans)
 
-## Staff 2FA
-Use GamerSafer to verify that when your staff members log in, it's actually the people you trust and not a hacker, spoofer, or bad actor.
-
-We wrote a blog post about how to setup the GSAuth plugin for Staff 2FA over here:
-
-- **[How to Install 2FA on Minecraft Servers with GamerSafer](https://minecraft.gamersafer.com/2021/09/02/how-to-install-2fa-on-minecraft-servers-with-gamersafer/)**
-
-<img width="695" alt="Screen Shot 2021-12-04 at 4 13 16 AM" src="https://user-images.githubusercontent.com/73274299/199819612-512140a2-d55e-4e7b-9773-82c3e300ee98.png">
 
 ## Staff Applications
 
