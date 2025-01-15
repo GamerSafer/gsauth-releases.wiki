@@ -5,14 +5,12 @@
 
 ## Dependencies and Requirements
 
-- Java 17 or newer
 - A permission plugin of some kind (LuckPerms, UltraPermissions, etc...)
 - One of the following:
   - Paper 1.19.4+
   - Velocity 1.19.4+
   - Bungeecord 1.19.4+
 - _Optional:_ MySQL / MariaDB
-- _Optional:_ PlaceholderAPI for placeholders.
 
 ## Commands
 
