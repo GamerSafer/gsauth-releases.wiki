@@ -21,7 +21,7 @@
 ## 2. Verify GSAuth Integration 
 Once your server is running with both **GSAuth**  and **GSBans** , confirm they’ve integrated correctly. One way is to issue a sample ban command in-game or via console that includes the `gs_id` parameter.
 
-<img width="894" alt="Sample Ban Command Screenshot" src="https://github.com/user-attachments/assets/0a73732a-1b8d-4877-bfea-157fa07d9511" /> 
+<img width="694" alt="Screenshot 2025-01-15 at 1 00 48 AM" src="https://github.com/user-attachments/assets/d7064f7c-3062-4cea-8178-d11170a8a8c1" />
 
 - The **The `gs_id`**  parameter associates the punishment with the correct GamerSafer account (e.g., `Owen1212055`). 
 - Any subsequent Minecraft account tied to that same `gs_id` will be automatically punished or denied access to your server.
